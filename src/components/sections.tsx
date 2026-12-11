@@ -199,30 +199,8 @@ export function ProfessionalHighlights() {
 export function AboutSection() {
   return (
     <section id="about" className="about light-section">
-      <div className="wrap about-grid">
-        <Reveal className="about-visual">
-          <div className="about-arch">
-            <span className="about-outline">S.</span>
-            <Image
-              src="/images/sowndharya-portrait.webp"
-              alt="Sowndharya S, AI-enhanced professional portrait"
-              width={420}
-              height={560}
-              sizes="(max-width: 700px) 70vw, 350px"
-            />
-          </div>
-          <div className="about-caption">
-            <span>
-              Curious by nature.
-              <br />
-              Intentional by design.
-            </span>
-            <span className="about-mark" aria-hidden="true">
-              ↗
-            </span>
-          </div>
-        </Reveal>
-        <Reveal className="about-copy">
+      <div className="wrap about-grid about-text-grid">
+        <Reveal className="about-copy about-intro">
           <span className="eyebrow">THE PERSON BEHIND THE PIXELS</span>
           <h2>
             More than just
@@ -234,6 +212,8 @@ export function AboutSection() {
             <br />
             people, products and possibilities.
           </p>
+        </Reveal>
+        <Reveal className="about-copy about-details">
           <p>{person.introduction}</p>
           <p>{person.industryIntroduction}</p>
           <p>

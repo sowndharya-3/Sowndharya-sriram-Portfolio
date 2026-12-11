@@ -7,6 +7,41 @@
   transform: none;
   transition: none;
 }
+.about-grid.about-text-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(40px, 7vw, 100px);
+}
+.about-intro h2 {
+  font-size: clamp(52px, 5.7vw, 82px);
+  margin-bottom: 24px;
+}
+.about-intro .about-lead {
+  max-width: 32ch;
+  margin-bottom: 0;
+}
+.about-details {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.about-details p {
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.8;
+}
+.about-details p:first-child {
+  margin-top: 0;
+}
+.about-details .about-values {
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+@media (max-width: 900px) {
+  .about-grid.about-text-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
 .brand-mark {
   display: block;
   width: 58px;

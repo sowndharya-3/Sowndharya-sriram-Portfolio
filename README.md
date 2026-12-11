@@ -29,6 +29,7 @@ The build also normalizes generated navigation cache filenames when building on 
 ## What's included
 
 - Responsive home page, professional highlights, About, experience, education, certifications and contact.
+- One on-page portrait in the hero. About uses an editorial text layout with no repeated photograph.
 - Twelve project records in the approved order, with nine filters, live category counts, search, a compact selector grid and twelve static case-study routes.
 - Original HTML/CSS project mockups, each explicitly labelled as conceptual.
 - Dark and light themes, saved full/reduced motion preferences, an animated active-section indicator.
@@ -103,6 +104,8 @@ These values are resolved at build time. Rebuild after changing them. Public-pre
 ## Deployment after owner approval
 
 The application uses Next.js static export as described in the [official static export guide](https://nextjs.org/docs/app/guides/static-exports). It needs no runtime application server.
+
+The requested local deployment archive is `output/deployment/sowndharya-portfolio-deployment.zip`. Extract it and upload its contents to the site's root, with `index.html` directly at that root. It contains the built site, an integrity manifest and deployment notes. It is generated locally and excluded from Git. A code change requires a new build and a refreshed archive.
 
 For Vercel, import this repository, use the Next.js framework preset, install with `npm ci`, build with `npm run build`, and use `out` as the output directory if an override is needed. Set the approved production domain as `SITE_URL`. Review a preview deployment before promoting it publicly.
 

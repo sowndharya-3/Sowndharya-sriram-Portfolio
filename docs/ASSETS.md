@@ -8,7 +8,7 @@ Generated with the built-in imagegen tool, using the supplied photograph as the 
 - `output/imagegen/sowndharya-portrait-retouched.png`: previous forehead-retouch version, retained privately.
 - `output/imagegen/sowndharya-portrait-natural.png`: current 1086×1448 transparent master, with a cleaner photographic face and corrected smile rendering. The small black bindi remains; the white sandalwood mark remains removed.
 - `public/images/sowndharya-hero.webp`: 1086×1448, alpha preserved, approximately 288 KB, quality 94; retains the native detail of the current master.
-- `public/images/sowndharya-portrait.webp`: 840×1120, alpha preserved, approximately 182 KB, quality 94. The About arch uses this higher-density image.
+- `output/imagegen/sowndharya-about-retired.webp`: former 840×1120 About portrait, retained privately. The owner requested one on-page portrait; the About photo and arch have been removed. Person structured data now uses the hero asset.
 - `public/og.png`: 1200×630 code-designed social composition using the final portrait.
 - `public/icon.svg`: custom SS geometric monogram with code-inspired corner brackets.
 

@@ -29,7 +29,7 @@ export default function Home() {
       addressRegion: 'Tamil Nadu',
       addressCountry: 'IN',
     },
-    ...(siteUrl ? { url: siteUrl, image: siteUrl + '/images/sowndharya-portrait.webp' } : {}),
+    ...(siteUrl ? { url: siteUrl, image: siteUrl + '/images/sowndharya-hero.webp' } : {}),
   };
   return (
     <>
