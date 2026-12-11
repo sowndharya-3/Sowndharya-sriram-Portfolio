@@ -1,0 +1,755 @@
+{
+  "person": {
+    "name": "Sowndharya S",
+    "title": "Full-Stack Developer | Project Manager | Generative AI",
+    "location": "Erode, Tamil Nadu, India",
+    "email": "sowndharyasriram3@gmail.com",
+    "github": "https://github.com/sowndharya-3",
+    "linkedin": "https://linkedin.com/in/sowndharya-sriram-52b405320",
+    "experience": "1.5+",
+    "introduction": "I am a Full-Stack Developer and Project Manager with over 1.5 years of experience, including my internship. I develop web and mobile applications, enterprise software, CRM platforms and e-commerce experiences, bringing together software development, UI/UX design, project management and Generative AI.",
+    "industryIntroduction": "My selected work spans matrimonial services, grocery commerce, fashion and lifestyle, education, biosciences, green energy and business operations. I start with the business need, shape a meaningful interface and turn the idea into a practical, user-centric digital product."
+  },
+  "projects": [
+    {
+      "id": "01",
+      "slug": "matrimonial",
+      "title": "Matrimonial",
+      "fullTitle": "Matrimonial Website & Mobile Application",
+      "category": "Web & mobile development",
+      "classification": "Professional project",
+      "company": "seo9ine",
+      "filters": ["Web Applications", "Mobile Applications"],
+      "accent": "#e3b6a1",
+      "headline": "A meaningful connection. A considered experience.",
+      "description": "Bringing a thoughtful matchmaking experience to web and mobile, with clear journeys from registration to profile discovery.",
+      "overview": "A digital matrimonial platform designed to make registration, profile creation and matchmaking more accessible across a website and mobile application. The work brings business requirements and user journeys into a consistent digital experience.",
+      "problem": "People need understandable, consistent journeys when moving between the website and mobile application. Registration and profile information need careful organization to support that experience.",
+      "solution": "A shared approach to interface design and application workflows, guided by requirements, integration and functional validation. The portfolio visual is a conceptual direction for the experience.",
+      "role": "Full-stack and mobile application development, within the professional work at seo9ine listed in my resume. Specific feature ownership and release history remain to be confirmed against project records.",
+      "contributions": [
+        "Web and mobile application development",
+        "Requirement-led interface and workflow work",
+        "Integration, functional testing and project coordination within my professional role"
+      ],
+      "verifiedScope": [
+        "Matrimonial website and mobile application",
+        "Professional project affiliation with seo9ine"
+      ],
+      "approach": "Understand the existing business flows, map the web and mobile journeys, and validate the interfaces against the requirements before coordinating implementation.",
+      "workflow": [
+        "Requirements",
+        "Registration journey",
+        "Profile experience",
+        "Integration",
+        "Validation"
+      ],
+      "workflowLabel": "Illustrative design approach",
+      "stack": [],
+      "status": "Professional project · release details unverified",
+      "outcome": "This project demonstrates my web and mobile development experience. Screenshots, feature-level contributions and production release details need confirmation before more specific results can be shared.",
+      "evidence": "Resume and portfolio brief. The original application repository, release notes and screenshots were not supplied.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "order": 1,
+      "industry": "Matrimonial services",
+      "roleLabel": "Web & mobile development",
+      "technologyStatus": "Project stack not yet confirmed",
+      "assets": {
+        "kind": "concept",
+        "preview": "matrimonial",
+        "screenshots": []
+      },
+      "relatedQuestions": ["project-matrimonial"],
+      "missing": [
+        "Original project screenshots and implementation records",
+        "Confirmed technology stack, release details and public links"
+      ]
+    },
+    {
+      "id": "02",
+      "slug": "genedit-ui",
+      "title": "GenEdit UI",
+      "fullTitle": "GenEdit UI: A Hybrid Generative UI Framework for Intelligent Web Interface Customization",
+      "category": "Generative AI & interface research",
+      "classification": "M.E. academic project",
+      "company": null,
+      "filters": ["Generative AI", "Academic", "Web Applications"],
+      "accent": "#a7bdff",
+      "headline": "Turning human ideas into intelligent digital interfaces.",
+      "description": "Exploring a more intuitive way to customize interfaces, combining natural language with precise visual control.",
+      "overview": "GenEdit UI is an ongoing M.E. research project proposing a hybrid editor for existing web interfaces. It combines natural-language instructions with component selection and direct manipulation. A shared component model keeps proposed edits bounded, reviewable and reversible.",
+      "problem": "Natural-language requests can be ambiguous when a page contains similar elements. Unconstrained code generation can also change unrelated parts of an interface. Visual selection provides precision, while language expresses the intended change.",
+      "solution": "The proposed framework interprets a request into structured edit intent, resolves the target component and prepares a constrained change. A live preview supports acceptance, revision or rejection before changing the accepted page state.",
+      "role": "Academic researcher and project author. My Phase-I work defines the research problem, requirements, proposed architecture, interaction workflow and evaluation plan.",
+      "contributions": [
+        "Problem formulation and literature study",
+        "Component-aware editing architecture",
+        "Natural-language and direct-manipulation workflow design",
+        "Requirements, methodology and a planned evaluation framework"
+      ],
+      "verifiedScope": [
+        "Phase-I research report dated November 2026",
+        "Proposed component model and module responsibilities",
+        "Planned preview, validation and change-control workflow",
+        "Evaluation criteria defined; no experimental results claimed"
+      ],
+      "approach": "Start with a controlled component set and explicit operations. Establish deterministic edits and shared pending state before introducing a language model. Evaluate target selection, preservation of unrelated elements and usability in Phase II.",
+      "workflow": [
+        "Select a component",
+        "Interpret intent",
+        "Resolve target",
+        "Propose an edit",
+        "Preview & validate",
+        "Accept, revise or reject"
+      ],
+      "workflowLabel": "Proposed architecture · Phase I",
+      "stack": [
+        "React — proposed",
+        "JavaScript / TypeScript — proposed",
+        "Constrained model API — planned"
+      ],
+      "status": "Ongoing · Phase-I research documented",
+      "outcome": "The Phase-I outcome is a research specification and implementation plan. Prototype development and evaluation belong to the next phase. The portfolio playground is a separate, deterministic concept demonstration, not the completed GenEdit UI system.",
+      "evidence": "GEN EDIT UI UP DOC.pdf, November 2026: Phase-I scope, architecture, requirements, technology direction and future work.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "order": 2,
+      "industry": "Interface customization research",
+      "roleLabel": "Academic research",
+      "technologyStatus": "Proposed research stack",
+      "assets": {
+        "kind": "concept",
+        "preview": "genedit-ui",
+        "screenshots": []
+      },
+      "relatedQuestions": ["academic-pg"],
+      "missing": [
+        "Original project screenshots and implementation records",
+        "Confirmed technology stack, release details and public links"
+      ]
+    },
+    {
+      "id": "03",
+      "slug": "sol-ai",
+      "title": "SOL.AI",
+      "fullTitle": "SOL.AI",
+      "category": "Sustainable energy · web application",
+      "classification": "Professional project",
+      "company": "amasQIS.ai",
+      "filters": ["Web Applications"],
+      "accent": "#b8cba7",
+      "headline": "Complex energy. Clear experiences.",
+      "description": "Interface design and development for a green hydrogen and solar energy platform. Making technical workflows easier to navigate.",
+      "overview": "SOL.AI is a platform in the green hydrogen and solar energy domain, developed during my work at amasQIS.ai. It brings interface design and application development together to make technical information and energy-related workflows more approachable.",
+      "problem": "Technical information in the energy domain needs a clear structure. Users should be able to understand and navigate complex workflows through an organized interface.",
+      "solution": "User-oriented information architecture, responsive interface design and application implementation, with attention to clarity across the experience.",
+      "role": "UI/UX design and application development at amasQIS.ai, as confirmed in my resume.",
+      "contributions": [
+        "Platform interface design",
+        "Application development",
+        "Simplifying the presentation of energy-related workflows"
+      ],
+      "verifiedScope": [
+        "Green hydrogen and solar energy domain",
+        "Platform design and development"
+      ],
+      "approach": "Organize domain information around user needs, translate it into readable interfaces and implement the application experience. The visual shown here illustrates that direction without depicting real operating data.",
+      "workflow": [
+        "Domain requirements",
+        "Information architecture",
+        "Interface design",
+        "Application development",
+        "Review"
+      ],
+      "workflowLabel": "Illustrative design approach",
+      "stack": [],
+      "status": "Professional work · deployment details unverified",
+      "outcome": "Experience translating a technical domain into accessible digital interfaces. No energy-generation results, forecasting capability or live monitoring metrics are claimed.",
+      "evidence": "Resume and portfolio brief. Project-specific technology and release records were not supplied.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "order": 3,
+      "industry": "Green energy",
+      "roleLabel": "UI/UX & application development",
+      "technologyStatus": "Project stack not yet confirmed",
+      "assets": {
+        "kind": "concept",
+        "preview": "sol-ai",
+        "screenshots": []
+      },
+      "relatedQuestions": ["project-sol-ai"],
+      "missing": [
+        "Original project screenshots and implementation records",
+        "Confirmed technology stack, release details and public links"
+      ]
+    },
+    {
+      "id": "04",
+      "slug": "crm-platform",
+      "title": "CRM Platform",
+      "fullTitle": "CRM Platform",
+      "category": "Enterprise software · full-stack development",
+      "classification": "Professional project",
+      "company": "amasQIS.ai",
+      "filters": ["Enterprise", "CRM & Business Operations", "Web Applications"],
+      "accent": "#c1d3e6",
+      "headline": "Business complexity, thoughtfully organized.",
+      "description": "An end-to-end CRM product journey, spanning requirements, interface design, frontend, backend, implementation and support.",
+      "overview": "A Customer Relationship Management product designed to organize customer information and business workflows. At amasQIS.ai, I worked across its software development lifecycle, connecting business requirements to implementation and ongoing support.",
+      "problem": "Business software needs a coherent relationship between its requirements, user interface and underlying application behavior. Implementation also requires careful integration and issue resolution.",
+      "solution": "End-to-end product involvement: understand the requirements, design the experience, build frontend and backend functionality, validate workflows and support implementation.",
+      "role": "UI/UX, full-stack and implementation engineering at amasQIS.ai. The resume confirms end-to-end CRM product development and implementation.",
+      "contributions": [
+        "Requirement gathering and UI/UX design",
+        "Frontend and backend development",
+        "Product implementation and integration",
+        "Functional testing, issue resolution and support"
+      ],
+      "verifiedScope": [
+        "End-to-end CRM product development",
+        "Requirements through implementation and support"
+      ],
+      "approach": "Connect user requirements with clear interfaces and application workflows, then validate the integrated experience. Continue through implementation with issue resolution and support.",
+      "workflow": [
+        "Requirements",
+        "UI/UX",
+        "Frontend & backend",
+        "Integration",
+        "Testing",
+        "Implementation & support"
+      ],
+      "workflowLabel": "Confirmed contribution areas",
+      "stack": [],
+      "status": "Product implementation confirmed in resume",
+      "outcome": "Hands-on experience across the complete SDLC. Exact modules, technology choices and deployment details require original product documentation. The preview contains fictional demonstration data only.",
+      "evidence": "Resume and portfolio brief. Confidential customer records and internal assets are not used.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "order": 4,
+      "industry": "Enterprise CRM",
+      "roleLabel": "Full-stack & implementation",
+      "technologyStatus": "Project stack not yet confirmed",
+      "assets": {
+        "kind": "concept",
+        "preview": "crm-platform",
+        "screenshots": []
+      },
+      "relatedQuestions": ["project-crm", "projects-crm"],
+      "missing": [
+        "Original project screenshots and implementation records",
+        "Confirmed technology stack, release details and public links"
+      ]
+    },
+    {
+      "id": "05",
+      "slug": "zingmart",
+      "title": "ZingMart",
+      "fullTitle": "ZingMart – Grocery Application",
+      "category": "Grocery commerce · mobile experience",
+      "classification": null,
+      "company": null,
+      "filters": ["Mobile Applications", "E-commerce"],
+      "accent": "#d5dcaa",
+      "headline": "Everyday essentials. Effortless possibilities.",
+      "description": "A grocery application focused on accessible product discovery and everyday shopping journeys.",
+      "overview": "ZingMart is a grocery shopping application in my selected portfolio. Its stated focus is an approachable mobile experience for discovering grocery products and supporting everyday shopping workflows.",
+      "problem": "Grocery discovery benefits from a clear, accessible mobile experience that makes everyday shopping easier to understand.",
+      "solution": "A grocery application experience combining practical commerce requirements with mobile interface design. The original project files are needed to confirm its exact implementation.",
+      "role": "Selected portfolio project confirmed in the supplied brief. Detailed responsibilities will be added after the original ZingMart documentation is reviewed.",
+      "contributions": [],
+      "verifiedScope": [
+        "Grocery shopping application",
+        "Product-discovery and shopping-experience focus"
+      ],
+      "approach": "The proposed presentation centers on grocery discovery and a readable mobile interface. It does not assume vendor, delivery, payment or administration modules.",
+      "workflow": [
+        "Discover groceries",
+        "Explore product information",
+        "Consider everyday essentials"
+      ],
+      "workflowLabel": "Conceptual discovery journey",
+      "stack": [],
+      "status": "Implementation status awaiting original documentation",
+      "outcome": "Presented at the high-level scope confirmed in the brief. Architecture, completed functionality, company affiliation and deployment status remain unverified.",
+      "evidence": "Portfolio brief only. Original ZingMart source and project documentation were not available; no unrelated grocery project has been substituted.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "order": 5,
+      "industry": "Grocery commerce",
+      "roleLabel": "Grocery application project",
+      "technologyStatus": "Project stack not yet confirmed",
+      "assets": {
+        "kind": "concept",
+        "preview": "zingmart",
+        "screenshots": []
+      },
+      "relatedQuestions": ["project-zingmart", "projects-ecommerce"],
+      "missing": [
+        "Original project screenshots and implementation records",
+        "Confirmed technology stack, release details and public links"
+      ]
+    },
+    {
+      "id": "06",
+      "slug": "nexlaun-ai",
+      "title": "Nexlaun AI",
+      "fullTitle": "Nexlaun AI — AI-based Digital Marketing & Product Analysis",
+      "category": "Artificial intelligence · digital marketing",
+      "classification": "B.E. academic project",
+      "company": null,
+      "filters": ["Artificial Intelligence", "Academic"],
+      "accent": "#c2b5f2",
+      "headline": "Turning product insights into smarter marketing decisions.",
+      "description": "An undergraduate project exploring product analysis and AI-assisted recommendations for sales seasons, marketing strategies and promotional opportunities.",
+      "overview": "Nexlaun AI is my B.E. Computer Science and Engineering academic project: an AI-based digital marketing and product analysis system designed to support business-oriented decisions by recommending suitable sales seasons, marketing strategies and promotional opportunities from product information. It explores how artificial intelligence can assist businesses in understanding products and developing more effective marketing strategies.",
+      "problem": "Choosing when and how to promote a product requires connecting its characteristics with seasonal opportunities and an appropriate marketing direction.",
+      "solution": "An AI-based digital marketing and product analysis concept that recommends suitable sales seasons, marketing strategies and promotional opportunities. The portfolio demonstration uses predefined illustrative examples.",
+      "role": "Undergraduate academic project author. The project topic and intended scope are confirmed; individual technical contributions and implementation details require the original project documentation.",
+      "contributions": ["B.E. academic project on AI-based digital marketing and product analysis"],
+      "verifiedScope": [
+        "Undergraduate Computer Science and Engineering project",
+        "Product analysis for business decision support",
+        "Sales season, marketing strategy and promotional recommendations as the intended scope"
+      ],
+      "approach": "Connect product information with analysis, AI processing and recommendations that a person can review. This is a conceptual workflow, not a claim of a deployed service or measured business results.",
+      "workflow": [
+        "Product information",
+        "Product analysis",
+        "AI processing",
+        "Sales season recommendations",
+        "Marketing strategy",
+        "Promotional suggestions"
+      ],
+      "workflowLabel": "Conceptual project workflow",
+      "stack": [],
+      "status": "Undergraduate project · implementation details unverified",
+      "outcome": "An academic exploration of AI-assisted marketing decisions. Model choices, datasets, accuracy, release status and business outcomes are not confirmed. The portfolio simulation does not run a trained model or produce live market analysis.",
+      "evidence": "Original resume and V2 portfolio brief confirm the B.E. project and its intended scope. Original implementation and evaluation documentation were not supplied. The V3 brief confirms the corrected Nexlaun AI spelling.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "order": 6,
+      "industry": "Digital marketing & product analysis",
+      "roleLabel": "Undergraduate academic research",
+      "technologyStatus": "Project stack not yet confirmed",
+      "assets": {
+        "kind": "concept",
+        "preview": "nexlaun-ai",
+        "screenshots": []
+      },
+      "relatedQuestions": ["academic-ug"],
+      "missing": [
+        "Original project screenshots and implementation records",
+        "Confirmed technology stack, release details and public links"
+      ]
+    },
+    {
+      "id": "07",
+      "fullTitle": "Ghoster",
+      "company": null,
+      "slug": "ghoster",
+      "title": "Ghoster",
+      "category": "Fashion & lifestyle commerce",
+      "industry": "Biker apparel & lifestyle",
+      "classification": "E-commerce website",
+      "filters": ["E-commerce", "Web Applications"],
+      "accent": "#c7bda9",
+      "headline": "Built for the road. Designed for the lifestyle.",
+      "description": "A biker-focused fashion e-commerce website combining bold lifestyle branding, clothing presentation and a modern digital shopping experience.",
+      "overview": "Ghoster is a lifestyle-focused e-commerce website developed to showcase and sell clothing for bikers and motorcycle enthusiasts. It connects a bold brand identity with product discovery, presenting T-shirts and biker-inspired apparel through a structured shopping experience.",
+      "problem": "A niche clothing brand needs to express motorcycle culture, individuality and adventure while keeping its products easy to find. Strong art direction must support, rather than obscure, the shopping journey.",
+      "solution": "A brand-led e-commerce presentation that gives apparel a clear visual hierarchy and places product discovery alongside lifestyle storytelling. The concept preview explores this direction without claiming undocumented checkout or payment features.",
+      "role": "Website Development",
+      "contributions": [
+        "Website development for a biker-focused fashion brand",
+        "Digital presentation of clothing and lifestyle products",
+        "Connecting brand storytelling with a structured shopping experience"
+      ],
+      "verifiedScope": [
+        "Biker-focused clothing and lifestyle e-commerce website",
+        "T-shirts and biker-inspired apparel presentation",
+        "Website development role confirmed in the V3 brief"
+      ],
+      "approach": "The portfolio concept uses dark neutrals, large editorial type and an apparel-led composition. Desktop and mobile layouts explore how a distinctive identity can remain readable during product browsing. These are presentation decisions, not a reconstruction of the original interface.",
+      "workflow": [
+        "Discover the brand",
+        "Browse apparel",
+        "Explore product details",
+        "Review the shopping journey"
+      ],
+      "outcome": "This work represents website development for a distinct lifestyle audience. The case study highlights the relationship between brand expression and product clarity; conversion figures, payment integrations and deployment outcomes have not been supplied.",
+      "missing": [
+        "Approved desktop and mobile screenshots",
+        "Project technology stack and feature-level responsibilities",
+        "Cart, checkout and payment implementation records",
+        "Confirmed release status and public links"
+      ],
+      "workflowLabel": "Illustrative user journey",
+      "stack": [],
+      "status": "Project scope confirmed · release details unverified",
+      "evidence": "Owner-supplied Portfolio V3 brief confirms the project, purpose and development role. Original screenshots, repository and technical documentation were not supplied.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "order": 7,
+      "roleLabel": "Website Development",
+      "technologyStatus": "Project stack not yet confirmed",
+      "assets": {
+        "kind": "concept",
+        "preview": "ghoster",
+        "screenshots": []
+      },
+      "relatedQuestions": ["project-ghoster"]
+    },
+    {
+      "id": "08",
+      "fullTitle": "Victory Educational",
+      "company": null,
+      "slug": "victory-educational",
+      "title": "Victory Educational",
+      "category": "Educational business & commerce",
+      "industry": "Education & publications",
+      "classification": "Business & e-commerce website",
+      "filters": ["Enterprise", "E-commerce", "Web Applications"],
+      "accent": "#e5c58c",
+      "headline": "Connecting education, knowledge and digital commerce.",
+      "description": "An educational business and e-commerce platform designed to showcase and sell educational books, student awareness materials and learning-focused publications.",
+      "overview": "Victory Educational combines a professional educational business presence with a digital commerce platform. The website presents educational books, student awareness materials and learning-related publications, helping customers discover resources while understanding the organization’s educational purpose.",
+      "problem": "Educational publications serve different needs and audiences. The website needs to communicate the business clearly while organizing books and awareness materials into an understandable browsing experience.",
+      "solution": "A publication-led digital experience that brings business information and educational product discovery together. Clear catalogue organization supports the commercial purpose without losing the focus on learning.",
+      "role": "Website Development",
+      "contributions": [
+        "Development of an educational business and e-commerce website",
+        "Presentation of books and student awareness publications",
+        "Organization of business and publication information"
+      ],
+      "verifiedScope": [
+        "Educational business website and e-commerce platform",
+        "Educational books and student awareness materials",
+        "Learning-related publication presentation",
+        "Website development role confirmed in the V3 brief"
+      ],
+      "approach": "The conceptual interface groups publications by purpose, gives covers room to communicate and uses a calm editorial hierarchy. Layered book covers and a mobile catalogue demonstrate a possible presentation, not actual published editions or an audited production interface.",
+      "workflow": [
+        "Understand the organization",
+        "Explore publication categories",
+        "Review a book",
+        "Continue the commerce journey"
+      ],
+      "outcome": "The project demonstrates experience connecting an educational organization’s business presence with product presentation. A useful design principle is to make the purpose of each publication clear before asking customers to choose. Sales, accessibility audit results and release details are not claimed.",
+      "missing": [
+        "Approved website screenshots and book cover artwork",
+        "Verified stack, catalogue and checkout details",
+        "Payment, inventory and order management records",
+        "Confirmed release status and public links"
+      ],
+      "workflowLabel": "Illustrative user journey",
+      "stack": [],
+      "status": "Project scope confirmed · release details unverified",
+      "evidence": "Owner-supplied Portfolio V3 brief confirms the project, purpose and development role. Original screenshots, repository and technical documentation were not supplied.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "order": 8,
+      "roleLabel": "Website Development",
+      "technologyStatus": "Project stack not yet confirmed",
+      "assets": {
+        "kind": "concept",
+        "preview": "victory-educational",
+        "screenshots": []
+      },
+      "relatedQuestions": ["project-victory-educational"]
+    },
+    {
+      "id": "09",
+      "fullTitle": "DBS Agencies",
+      "company": null,
+      "slug": "dbs-agencies",
+      "title": "DBS Agencies",
+      "category": "CRM & business operations",
+      "industry": "Business operations & order tracking",
+      "classification": "CRM web application",
+      "filters": ["Enterprise", "CRM & Business Operations", "Web Applications"],
+      "accent": "#9fb5ec",
+      "headline": "Bringing clarity and control to everyday business operations.",
+      "description": "A CRM and business operations platform designed to simplify regular order tracking and organize day-to-day business workflows.",
+      "overview": "DBS Agencies is a CRM and business operations web application developed to organize and track regular business orders. It centralizes recurring order-related information so that day-to-day activities can be reviewed through a structured web interface. It is separate from the CRM Platform project at amasQIS.ai.",
+      "problem": "Regular orders need a consistent place to be recorded and reviewed. Scattered operational information makes it harder to see which activities need attention and to follow the progress of everyday work.",
+      "solution": "A centralized order-tracking experience focused on clear information structure and practical business workflows. The portfolio dashboard uses fictional reference IDs and illustrative statuses to communicate that direction.",
+      "role": "Website / Application Development",
+      "contributions": [
+        "Development of a CRM and business operations web application",
+        "Organization of regular order-related information",
+        "Web-based presentation of daily operational workflows"
+      ],
+      "verifiedScope": [
+        "CRM and business operations application",
+        "Regular business order tracking",
+        "Centralized operational information",
+        "Website / application development role confirmed in the V3 brief"
+      ],
+      "approach": "The conceptual dashboard prioritizes an order list, readable status labels and a clear progression through a daily workflow. Status names and sample records are illustrative. Customer management, invoicing, inventory, reporting and financial analytics are not claimed as delivered features.",
+      "workflow": [
+        "Collect order information",
+        "Organize regular orders",
+        "Review order progress",
+        "Identify the next action"
+      ],
+      "outcome": "This project represents application development around a practical organizational need: regular order tracking. Its presentation emphasizes making the next operational action visible. No measured efficiency gains, live customer records or undocumented modules are asserted.",
+      "missing": [
+        "Anonymized, approved application screenshots",
+        "Verified stack, order statuses and access roles",
+        "Feature-level contributions and implementation records",
+        "Confirmed employer, dates, release status and public links"
+      ],
+      "workflowLabel": "Illustrative user journey",
+      "stack": [],
+      "status": "Project scope confirmed · release details unverified",
+      "evidence": "Owner-supplied Portfolio V3 brief confirms the project, purpose and development role. Original screenshots, repository and technical documentation were not supplied.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "order": 9,
+      "roleLabel": "Website / Application Development",
+      "technologyStatus": "Project stack not yet confirmed",
+      "assets": {
+        "kind": "concept",
+        "preview": "dbs-agencies",
+        "screenshots": []
+      },
+      "relatedQuestions": ["project-dbs-agencies"]
+    },
+    {
+      "id": "10",
+      "fullTitle": "New Gen bio science",
+      "company": null,
+      "slug": "new-gen-bio-science",
+      "title": "New Gen bio science",
+      "category": "Biosciences business & commerce",
+      "industry": "Animal health & biosciences",
+      "classification": "Business & e-commerce website",
+      "filters": ["Enterprise", "E-commerce", "Web Applications"],
+      "accent": "#afd9c9",
+      "headline": "Connecting bioscience innovation with digital commerce.",
+      "description": "A biosciences business and e-commerce website presenting animal health-related products, including poultry and ruminant categories, through a structured digital commerce experience.",
+      "overview": "New Gen bio science is a professional business website and e-commerce platform for a biosciences company focused on animal health-related products. The experience combines corporate communication, structured product information and digital commerce, with poultry and ruminant categories helping organize the catalogue.",
+      "problem": "A domain-specific business needs to present its identity and product range clearly. Visitors need a straightforward way to distinguish product categories and find relevant information without relying on unsupported health or efficacy claims.",
+      "solution": "A professional corporate and commerce experience organized around animal health-related product categories. The concept gives poultry and ruminant browsing distinct entry points and keeps product information clear and neutral.",
+      "role": "Website Development",
+      "contributions": [
+        "Development of a biosciences business and e-commerce website",
+        "Organization of poultry and ruminant product categories",
+        "Structured presentation of corporate and product information"
+      ],
+      "verifiedScope": [
+        "Biosciences business website and e-commerce platform",
+        "Animal health-related product presentation",
+        "Poultry and ruminant product categories",
+        "Website development role confirmed in the V3 brief"
+      ],
+      "approach": "The conceptual presentation uses restrained green, blue and neutral tones, clear category labels and layered product forms. Generic packaging contains no ingredients, dosage, efficacy statements or scientific results. Platform, B2B/B2C classification and integrations await documentation.",
+      "workflow": [
+        "Explore the business",
+        "Choose an animal category",
+        "Review product information",
+        "Continue product discovery"
+      ],
+      "outcome": "The work demonstrates domain-specific business website development with a structured commerce experience. The presentation lesson is to balance professional brand communication with clear product navigation. Health benefits, scientific findings and commercial performance are not asserted.",
+      "missing": [
+        "Approved corporate and product screenshots",
+        "Approved packaging, product copy and brand assets",
+        "Verified stack, commerce platform and integrations",
+        "Confirmed release status and public links"
+      ],
+      "workflowLabel": "Illustrative user journey",
+      "stack": [],
+      "status": "Project scope confirmed · release details unverified",
+      "evidence": "Owner-supplied Portfolio V3 brief confirms the project, purpose and development role. Original screenshots, repository and technical documentation were not supplied.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "order": 10,
+      "roleLabel": "Website Development",
+      "technologyStatus": "Project stack not yet confirmed",
+      "assets": {
+        "kind": "concept",
+        "preview": "new-gen-bio-science",
+        "screenshots": []
+      },
+      "relatedQuestions": ["project-new-gen-bio-science"]
+    }
+  ],
+  "experience": [
+    {
+      "company": "seo9ine",
+      "role": "Project Manager & Full-Stack Developer",
+      "dates": "September 2026 — Present",
+      "note": "Development meets delivery.",
+      "responsibilities": [
+        "Develop websites, web applications and mobile applications across frontend, backend and UI/UX.",
+        "Gather requirements, plan projects, communicate with clients and coordinate team responsibilities.",
+        "Work on REST API and third-party integrations, multi-role workflows, functional testing and deployment coordination.",
+        "Apply Generative AI to coding, debugging, testing and development workflows."
+      ],
+      "projectSlugs": ["matrimonial"]
+    },
+    {
+      "company": "amasQIS.ai",
+      "role": "UI/UX, Full-Stack & Implementation Engineer",
+      "dates": "January 2025 — August 2026",
+      "note": "Internship: Jan–Apr 2025 · Full-time: May 2025–Aug 2026",
+      "responsibilities": [
+        "Worked across the CRM lifecycle: requirements, UI/UX, frontend, backend, implementation and support.",
+        "Designed and developed SOL.AI, a platform in green hydrogen and solar energy.",
+        "Handled responsive interfaces, integration, issue resolution and manual and functional testing.",
+        "Created structured AI prompts for requirements, documentation and testing."
+      ],
+      "projectSlugs": ["sol-ai", "crm-platform"]
+    }
+  ],
+  "skillGroups": [
+    {
+      "name": "Frontend",
+      "description": "Building readable, responsive interfaces and connecting them to application behavior.",
+      "items": ["JavaScript", "React.js", "HTML5", "CSS3", "PHP"]
+    },
+    {
+      "name": "Backend",
+      "description": "Implementing application logic, REST integration and authentication workflows.",
+      "items": ["Node.js", "PHP", "REST APIs", "Authentication Workflows"]
+    },
+    {
+      "name": "Data",
+      "description": "Working with relational and document databases and ORM-based data access.",
+      "items": ["MySQL", "PostgreSQL", "MongoDB", "Firebase", "Prisma ORM"]
+    },
+    {
+      "name": "Integrations",
+      "description": "Connecting third-party services with application workflows and validating their behavior.",
+      "items": ["Razorpay", "Shiprocket", "Google Maps API", "OTP/SMS"]
+    },
+    {
+      "name": "Tools",
+      "description": "Tools supporting development, cloud foundations, commerce and visual design.",
+      "items": [
+        "GitHub",
+        "Android Studio",
+        "Shopify",
+        "Google Cloud",
+        "Domain and Hosting",
+        "Adobe Photoshop"
+      ]
+    },
+    {
+      "name": "Generative AI",
+      "description": "Using structured prompts and human review to support development, debugging and testing.",
+      "items": [
+        "Prompt Engineering",
+        "ChatGPT",
+        "Vibe Coding",
+        "AI-assisted Coding",
+        "AI-assisted Debugging",
+        "AI-assisted Testing",
+        "Automation"
+      ]
+    },
+    {
+      "name": "Design & QA",
+      "description": "Turning requirements into user flows, then checking the interface and its behavior.",
+      "items": [
+        "Wireframes",
+        "Prototypes",
+        "User Flows",
+        "Responsive Design",
+        "Functional Testing",
+        "Regression Testing",
+        "UI Testing"
+      ]
+    },
+    {
+      "name": "Management",
+      "description": "Coordinating people and requirements through the project lifecycle.",
+      "items": [
+        "Project Planning",
+        "Requirement Gathering",
+        "Task Allocation",
+        "Team Coordination",
+        "Client Communication",
+        "Minutes of Meeting",
+        "Deployment Coordination"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.E. Computer Science and Engineering",
+      "school": "Sasurie College of Engineering",
+      "dates": "2025 — 2027",
+      "detail": "Currently pursuing · Academic research: GenEdit UI",
+      "projectSlug": "genedit-ui"
+    },
+    {
+      "degree": "B.E. Computer Science and Engineering",
+      "school": "Sasurie College of Engineering",
+      "dates": "2021 — 2025",
+      "detail": "Anna University · CGPA 7.9",
+      "projectSlug": "nexlaun-ai"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "UI/UX Design",
+      "issuer": "Udemy"
+    },
+    {
+      "name": "Google Cloud Computing Foundations",
+      "issuer": "NPTEL · 80%"
+    },
+    {
+      "name": "Manual Testing",
+      "issuer": "QuantumQLab"
+    },
+    {
+      "name": "Cyber Security and Network Essentials",
+      "issuer": "Naan Mudhalvan"
+    },
+    {
+      "name": "IBM SkillsBuild",
+      "issuer": "IBM"
+    }
+  ],
+  "process": [
+    {
+      "title": "Requirement Gathering",
+      "description": "Listen to the client, understand the users and turn the conversation into clear requirements."
+    },
+    {
+      "title": "Project Planning",
+      "description": "Define the scope, sequence the work and coordinate responsibilities across the team."
+    },
+    {
+      "title": "UI/UX Design",
+      "description": "Map user flows, build wireframes and translate requirements into an accessible interface."
+    },
+    {
+      "title": "Frontend Development",
+      "description": "Build responsive interfaces with reusable components and purposeful interactions."
+    },
+    {
+      "title": "Backend Development",
+      "description": "Connect application behavior, business rules and data into coherent workflows."
+    },
+    {
+      "title": "API Integration",
+      "description": "Connect services and validate data exchange, loading states and failure handling."
+    },
+    {
+      "title": "Testing & Quality Assurance",
+      "description": "Check functionality, interface consistency and regressions against the requirements."
+    },
+    {
+      "title": "Deployment Coordination",
+      "description": "Coordinate release preparation and verify the intended experience before handover."
+    },
+    {
+      "title": "Support & Improvements",
+      "description": "Resolve issues, gather feedback and refine the product as needs evolve."
+    }
+  ]
+}

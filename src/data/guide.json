@@ -1,0 +1,401 @@
+{
+  "categories": [
+    {
+      "id": "about",
+      "name": "About me",
+      "icon": "person",
+      "description": "The person and the approach"
+    },
+    {
+      "id": "experience",
+      "name": "Experience",
+      "icon": "briefcase",
+      "description": "From development to delivery"
+    },
+    {
+      "id": "projects",
+      "name": "Projects",
+      "icon": "layers",
+      "description": "10 selected pieces of work"
+    },
+    {
+      "id": "academic",
+      "name": "Academic research",
+      "icon": "research",
+      "description": "GenEdit UI and Nexlaun AI"
+    },
+    {
+      "id": "skills",
+      "name": "Technical skills",
+      "icon": "code",
+      "description": "Tools, techniques and AI"
+    },
+    {
+      "id": "contact",
+      "name": "Contact & opportunities",
+      "icon": "mail",
+      "description": "Start a conversation"
+    }
+  ],
+  "questions": [
+    {
+      "id": "about-who",
+      "category": "about",
+      "text": "Who are you?",
+      "shortAnswer": "A Full-Stack Developer, Project Manager and Generative AI enthusiast.",
+      "detailedAnswer": "I’m based in Erode, Tamil Nadu. I connect software development, interface design and project coordination, while pursuing my M.E. in Computer Science and Engineering.",
+      "icon": "person",
+      "projectRefs": [],
+      "target": "/#about",
+      "action": "Meet the person behind the work",
+      "followups": ["about-different", "experience-total", "academic-studies"]
+    },
+    {
+      "id": "about-different",
+      "category": "about",
+      "text": "What makes you different?",
+      "shortAnswer": "I connect the technical work with the people and decisions around it.",
+      "detailedAnswer": "My experience spans requirements, UI/UX, frontend, backend, testing, implementation and team coordination. I use AI-assisted workflows with human review and functional validation.",
+      "icon": "sparkles",
+      "projectRefs": [],
+      "target": "/#process",
+      "action": "Explore my working process",
+      "followups": ["about-expertise", "experience-management", "skills-ai"]
+    },
+    {
+      "id": "about-expertise",
+      "category": "about",
+      "text": "What is your main expertise?",
+      "shortAnswer": "Full-stack development, interface design and project coordination.",
+      "detailedAnswer": "My toolkit supports web and mobile experiences, REST integrations, data workflows and quality assurance. Generative AI and prompt engineering are part of my development process.",
+      "icon": "code",
+      "projectRefs": [],
+      "target": "/#skills",
+      "action": "Explore skills",
+      "followups": ["skills-stack", "projects-all"]
+    },
+    {
+      "id": "experience-total",
+      "category": "experience",
+      "text": "How much professional experience do you have?",
+      "shortAnswer": "Over 1.5 years of experience, including internship, across two IT companies.",
+      "detailedAnswer": "My journey began at amasQIS.ai in January 2025, progressing from internship to full-time engineering. I joined seo9ine in September 2026 as a Project Manager and Full-Stack Developer.",
+      "icon": "briefcase",
+      "projectRefs": [],
+      "target": "/#experience",
+      "action": "View professional timeline",
+      "followups": ["experience-current", "experience-previous"]
+    },
+    {
+      "id": "experience-current",
+      "category": "experience",
+      "text": "Where are you currently working?",
+      "shortAnswer": "At seo9ine, as a Project Manager and Full-Stack Developer.",
+      "detailedAnswer": "My responsibilities include software development, project planning, client communication, team coordination, integration, testing and deployment coordination.",
+      "icon": "briefcase",
+      "projectRefs": ["matrimonial"],
+      "target": "/#experience",
+      "action": "Explore current experience",
+      "followups": ["experience-management", "project-matrimonial"]
+    },
+    {
+      "id": "experience-previous",
+      "category": "experience",
+      "text": "What was your previous company?",
+      "shortAnswer": "amasQIS.ai, as a UI/UX, Full-Stack and Implementation Engineer.",
+      "detailedAnswer": "From January 2025 to August 2026, including my internship, I worked on CRM product development, SOL.AI, interface design, implementation and testing.",
+      "icon": "briefcase",
+      "projectRefs": ["sol-ai", "crm-platform"],
+      "target": "/#experience",
+      "action": "View previous experience",
+      "followups": ["project-sol-ai", "project-crm"]
+    },
+    {
+      "id": "experience-management",
+      "category": "experience",
+      "text": "Do you have project management experience?",
+      "shortAnswer": "Yes. Project management is part of my current professional role.",
+      "detailedAnswer": "My responsibilities include requirement gathering, project planning, task allocation, team coordination, client communication, progress tracking, quality assurance and deployment coordination.",
+      "icon": "layers",
+      "projectRefs": [],
+      "target": "/#process",
+      "action": "Explore project management workflow",
+      "followups": ["experience-current", "skills-ai"]
+    },
+    {
+      "id": "projects-all",
+      "category": "projects",
+      "text": "What projects have you developed?",
+      "shortAnswer": "My portfolio showcases ten selected professional and academic projects.",
+      "detailedAnswer": "The collection spans full-stack development, mobile applications, enterprise software, CRM platforms, e-commerce, artificial intelligence and Generative AI. Select a project below to explore its purpose, my role and the documented scope.",
+      "icon": "layers",
+      "projectRefs": [
+        "matrimonial",
+        "genedit-ui",
+        "sol-ai",
+        "crm-platform",
+        "zingmart",
+        "nexlaun-ai",
+        "ghoster",
+        "victory-educational",
+        "dbs-agencies",
+        "new-gen-bio-science"
+      ],
+      "target": "/#projects",
+      "action": "Explore all projects",
+      "followups": ["projects-ecommerce", "projects-enterprise", "projects-crm"]
+    },
+    {
+      "id": "project-matrimonial",
+      "category": "projects",
+      "text": "Tell me about the matrimonial application.",
+      "shortAnswer": "A website and mobile application for a thoughtful matchmaking experience.",
+      "detailedAnswer": "The project at seo9ine focuses on clear registration and profile-related journeys and consistency across web and mobile. Specific feature ownership, technology and release details require project records.",
+      "icon": "layers",
+      "projectRefs": ["matrimonial"],
+      "target": "/projects/matrimonial/",
+      "action": "Explore Matrimonial",
+      "followups": ["experience-current", "projects-all"]
+    },
+    {
+      "id": "project-sol-ai",
+      "category": "projects",
+      "text": "What is SOL.AI?",
+      "shortAnswer": "A platform in green hydrogen and solar energy.",
+      "detailedAnswer": "At amasQIS.ai, I worked on its interface design and application development, making technical information and energy-related workflows more approachable. No operating metrics or forecasting capabilities are claimed.",
+      "icon": "layers",
+      "projectRefs": ["sol-ai"],
+      "target": "/projects/sol-ai/",
+      "action": "Explore SOL.AI",
+      "followups": ["experience-previous", "project-crm"]
+    },
+    {
+      "id": "project-crm",
+      "category": "projects",
+      "text": "What is your CRM development experience?",
+      "shortAnswer": "End-to-end CRM development and implementation at amasQIS.ai.",
+      "detailedAnswer": "My contribution spans requirement gathering, UI/UX design, frontend and backend development, integration, functional testing, issue resolution and product support. Exact modules and project technologies remain unverified.",
+      "icon": "layers",
+      "projectRefs": ["crm-platform"],
+      "target": "/projects/crm-platform/",
+      "action": "Explore CRM Platform",
+      "followups": ["experience-previous", "skills-stack"]
+    },
+    {
+      "id": "project-zingmart",
+      "category": "projects",
+      "text": "What is ZingMart?",
+      "shortAnswer": "A grocery application focused on an accessible shopping experience.",
+      "detailedAnswer": "The portfolio brief confirms its grocery discovery and shopping focus. Original ZingMart documentation was not supplied, so implementation status, features, stack, affiliation and detailed responsibilities remain unverified.",
+      "icon": "layers",
+      "projectRefs": ["zingmart"],
+      "target": "/projects/zingmart/",
+      "action": "Explore ZingMart",
+      "followups": ["projects-all", "contact-connect"]
+    },
+    {
+      "id": "academic-pg",
+      "category": "academic",
+      "text": "What is your postgraduate project?",
+      "shortAnswer": "GenEdit UI, a hybrid Generative UI framework for intelligent interface customization.",
+      "detailedAnswer": "My M.E. Phase-I research proposes combining natural-language requests, component selection and direct manipulation. Changes are intended to be bounded, previewed and reviewed. Prototype evaluation belongs to the next phase; the portfolio demo is a separate simulation.",
+      "icon": "research",
+      "projectRefs": ["genedit-ui"],
+      "target": "/projects/genedit-ui/",
+      "action": "Explore GenEdit UI",
+      "followups": ["academic-demo", "academic-ug", "academic-studies"]
+    },
+    {
+      "id": "academic-demo",
+      "category": "academic",
+      "text": "Can I try the GenEdit portfolio demo?",
+      "shortAnswer": "Yes. Try a prepared prompt, customize the preview and review the change.",
+      "detailedAnswer": "The playground offers five interface concepts, device sizes, layout, spacing, color and typography controls. Compare the accepted and pending states, then accept, reject or reset. It uses predefined UI, not a live model.",
+      "icon": "sparkles",
+      "projectRefs": [],
+      "target": "/#ai-lab",
+      "action": "Try the GenEdit portfolio demo",
+      "followups": ["academic-pg", "skills-ai"]
+    },
+    {
+      "id": "academic-ug",
+      "category": "academic",
+      "text": "What is your undergraduate project?",
+      "shortAnswer": "My undergraduate project is Nexlaun AI, an AI-based digital marketing and product analysis system.",
+      "detailedAnswer": "Its intended scope recommends suitable sales seasons, marketing strategies and promotional opportunities from product information. Model, dataset, implementation and evaluation details remain unverified; the portfolio demo uses predefined examples.",
+      "icon": "research",
+      "projectRefs": ["nexlaun-ai"],
+      "target": "/projects/nexlaun-ai/",
+      "action": "Explore Nexlaun AI",
+      "followups": ["academic-pg", "academic-studies"]
+    },
+    {
+      "id": "academic-studies",
+      "category": "academic",
+      "text": "What are you currently studying?",
+      "shortAnswer": "M.E. in Computer Science and Engineering at Sasurie College of Engineering.",
+      "detailedAnswer": "My postgraduate course runs from 2025 to 2027. I completed my B.E. in Computer Science and Engineering at the same college in 2025, with a CGPA of 7.9.",
+      "icon": "research",
+      "projectRefs": ["genedit-ui", "nexlaun-ai"],
+      "target": "/#education",
+      "action": "View education",
+      "followups": ["academic-pg", "academic-ug"]
+    },
+    {
+      "id": "skills-languages",
+      "category": "skills",
+      "text": "What programming languages do you use?",
+      "shortAnswer": "JavaScript and PHP, alongside HTML5 and CSS3 for interfaces.",
+      "detailedAnswer": "These sit within a broader toolkit for frontend, backend and responsive interface development. Project-specific technology claims appear only where documentation supports them.",
+      "icon": "code",
+      "projectRefs": [],
+      "target": "/#skills",
+      "action": "Explore technical skills",
+      "followups": ["skills-stack", "skills-data"]
+    },
+    {
+      "id": "skills-stack",
+      "category": "skills",
+      "text": "What frontend and backend technologies do you use?",
+      "shortAnswer": "React.js, Node.js, PHP, REST APIs and authentication workflows.",
+      "detailedAnswer": "My work connects responsive interfaces with application logic and integrations. Explore the skills playground for the wider toolkit, including design, testing and project coordination.",
+      "icon": "code",
+      "projectRefs": [],
+      "target": "/#skills",
+      "action": "Explore the development stack",
+      "followups": ["skills-data", "skills-ai"]
+    },
+    {
+      "id": "skills-data",
+      "category": "skills",
+      "text": "What databases have you worked with?",
+      "shortAnswer": "MySQL, PostgreSQL, MongoDB and Firebase, plus Prisma ORM.",
+      "detailedAnswer": "These are part of my documented database and data-access toolkit. They are not automatically attributed to every project in this portfolio.",
+      "icon": "code",
+      "projectRefs": [],
+      "target": "/#skills",
+      "action": "Explore database technologies",
+      "followups": ["skills-stack", "projects-all"]
+    },
+    {
+      "id": "skills-ai",
+      "category": "skills",
+      "text": "How do you use Generative AI?",
+      "shortAnswer": "To assist development, with human review and functional validation.",
+      "detailedAnswer": "I use prompt engineering and vibe coding for requirement analysis, interface design, software development, debugging, testing and documentation. Generated work still needs review for correctness and fit with the requirements.",
+      "icon": "sparkles",
+      "projectRefs": [],
+      "target": "/#ai-lab",
+      "action": "Explore AI Lab",
+      "followups": ["academic-pg", "academic-demo", "experience-management"]
+    },
+    {
+      "id": "contact-connect",
+      "category": "contact",
+      "text": "How can I contact you?",
+      "shortAnswer": "Connect through email, LinkedIn or GitHub.",
+      "detailedAnswer": "I’m interested in opportunities involving software development, project management and Generative AI. The contact form prepares an email draft for you to review and send in your own email application.",
+      "icon": "mail",
+      "projectRefs": [],
+      "target": "/#contact",
+      "action": "Start a conversation",
+      "followups": ["contact-resume", "about-expertise"]
+    },
+    {
+      "id": "contact-resume",
+      "category": "contact",
+      "text": "Can I download your resume?",
+      "shortAnswer": "The updated resume is currently being reviewed.",
+      "detailedAnswer": "You can explore my experience here or request a copy by email. A direct download becomes available once the approved resume is added to the portfolio.",
+      "icon": "mail",
+      "projectRefs": [],
+      "target": "/#experience",
+      "action": "Explore professional experience",
+      "followups": ["contact-connect", "experience-total"]
+    },
+    {
+      "category": "projects",
+      "icon": "layers",
+      "target": "/#projects",
+      "action": "Explore projects",
+      "id": "projects-ecommerce",
+      "text": "What e-commerce projects have you developed?",
+      "shortAnswer": "My e-commerce project experience includes ZingMart, Ghoster, Victory Educational and New Gen bio science.",
+      "detailedAnswer": "These projects explore grocery commerce, biker-focused clothing, educational publications and animal health-related products. The case studies distinguish confirmed scope from conceptual interface previews.",
+      "projectRefs": ["zingmart", "ghoster", "victory-educational", "new-gen-bio-science"],
+      "followups": ["project-ghoster", "project-victory-educational", "project-new-gen-bio-science"]
+    },
+    {
+      "category": "projects",
+      "icon": "layers",
+      "target": "/#projects",
+      "action": "Explore projects",
+      "id": "projects-enterprise",
+      "text": "What enterprise projects have you worked on?",
+      "shortAnswer": "CRM Platform, DBS Agencies, Victory Educational and New Gen bio science.",
+      "detailedAnswer": "My enterprise-oriented experience involves business operations, customer relationship management, regular order tracking and professional digital commerce experiences.",
+      "projectRefs": ["crm-platform", "dbs-agencies", "victory-educational", "new-gen-bio-science"],
+      "followups": ["projects-crm", "project-dbs-agencies", "projects-ecommerce"]
+    },
+    {
+      "category": "projects",
+      "icon": "layers",
+      "target": "/#projects",
+      "action": "Explore projects",
+      "id": "projects-crm",
+      "text": "Have you developed CRM applications?",
+      "shortAnswer": "Yes. CRM Platform and DBS Agencies are two separate CRM-related projects.",
+      "detailedAnswer": "CRM Platform was developed during my professional experience at amasQIS.ai. DBS Agencies is a separate business operations application focused on regular order tracking; its employer and dates have not been assigned without confirmation.",
+      "projectRefs": ["crm-platform", "dbs-agencies"],
+      "followups": ["project-crm", "project-dbs-agencies", "projects-enterprise"]
+    },
+    {
+      "category": "projects",
+      "icon": "layers",
+      "target": "/projects/ghoster/",
+      "action": "Explore Ghoster",
+      "id": "project-ghoster",
+      "text": "What is Ghoster?",
+      "shortAnswer": "A biker-focused fashion e-commerce website combining bold lifestyle branding, clothing presentation and a modern digital shopping experience.",
+      "detailedAnswer": "Ghoster is a lifestyle-focused e-commerce website developed to showcase and sell clothing for bikers and motorcycle enthusiasts. It connects a bold brand identity with product discovery, presenting T-shirts and biker-inspired apparel through a structured shopping experience.",
+      "projectRefs": ["ghoster"],
+      "followups": ["projects-ecommerce", "projects-all"]
+    },
+    {
+      "category": "projects",
+      "icon": "layers",
+      "target": "/projects/victory-educational/",
+      "action": "Explore Victory Educational",
+      "id": "project-victory-educational",
+      "text": "What is Victory Educational?",
+      "shortAnswer": "An educational business and e-commerce platform designed to showcase and sell educational books, student awareness materials and learning-focused publications.",
+      "detailedAnswer": "Victory Educational combines a professional educational business presence with a digital commerce platform. The website presents educational books, student awareness materials and learning-related publications, helping customers discover resources while understanding the organization’s educational purpose.",
+      "projectRefs": ["victory-educational"],
+      "followups": ["projects-ecommerce", "projects-all"]
+    },
+    {
+      "category": "projects",
+      "icon": "layers",
+      "target": "/projects/dbs-agencies/",
+      "action": "Explore DBS Agencies",
+      "id": "project-dbs-agencies",
+      "text": "What is DBS Agencies?",
+      "shortAnswer": "A CRM and business operations platform designed to simplify regular order tracking and organize day-to-day business workflows.",
+      "detailedAnswer": "DBS Agencies is a CRM and business operations web application developed to organize and track regular business orders. It centralizes recurring order-related information so that day-to-day activities can be reviewed through a structured web interface. It is separate from the CRM Platform project at amasQIS.ai.",
+      "projectRefs": ["dbs-agencies"],
+      "followups": ["projects-crm", "projects-all"]
+    },
+    {
+      "category": "projects",
+      "icon": "layers",
+      "target": "/projects/new-gen-bio-science/",
+      "action": "Explore New Gen bio science",
+      "id": "project-new-gen-bio-science",
+      "text": "What is New Gen bio science?",
+      "shortAnswer": "A biosciences business and e-commerce website presenting animal health-related products, including poultry and ruminant categories, through a structured digital commerce experience.",
+      "detailedAnswer": "New Gen bio science is a professional business website and e-commerce platform for a biosciences company focused on animal health-related products. The experience combines corporate communication, structured product information and digital commerce, with poultry and ruminant categories helping organize the catalogue.",
+      "projectRefs": ["new-gen-bio-science"],
+      "followups": ["projects-ecommerce", "projects-all"]
+    }
+  ]
+}

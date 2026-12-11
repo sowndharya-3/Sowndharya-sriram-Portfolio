@@ -1,0 +1,18 @@
+{
+  "name": "SS",
+  "tagline": "Design · Develop · Lead",
+  "viewBox": "0 0 96 88",
+  "frame": "M10 29 V11 H25 M72 77 H87 V59",
+  "paths": [
+    {
+      "letter": "S",
+      "d": "M54 18 H37 C19 18 16 37 34 43 L46 47 C62 53 56 70 40 70 H22",
+      "accent": false
+    },
+    {
+      "letter": "S",
+      "d": "M79 18 H62 C44 18 41 37 59 43 L71 47 C87 53 81 70 65 70 H47",
+      "accent": true
+    }
+  ]
+}
