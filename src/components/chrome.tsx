@@ -20,7 +20,7 @@ const links = [
   ['contact', 'Contact'],
 ];
 
-export function ResumeButton({
+function ResumeButton({
   className = '',
   compact = false,
 }: {
@@ -275,9 +275,6 @@ export function Footer() {
           </span>
         </Link>
         <SocialLinks labels />
-        <div className="footer-resume">
-          <ResumeButton compact className="button-quiet" />
-        </div>
       </div>
       <div className="footer-bottom">
         <span className="footer-copyright">© {new Date().getFullYear()} Sowndharya S</span>

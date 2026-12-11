@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import guide from '@/data/guide.json';
 import { projects } from '@/data';
-import { ResumeButton, SocialLinks } from './chrome';
+import { SocialLinks } from './chrome';
 import { NovaRobot } from './nova-launcher';
 import { ProjectVisual } from './project-visual';
 import { BrandMark } from './brand-mark';
@@ -200,7 +200,6 @@ export default function NovaPanel({
                   {answer.action}
                   <ArrowUpRight size={15} />
                 </Link>
-                {answer.id === 'contact-resume' && <ResumeButton className="button-outline" />}
                 {answer.id === 'contact-connect' && <SocialLinks labels />}
               </div>
               {answer.projectRefs.length > 0 && (

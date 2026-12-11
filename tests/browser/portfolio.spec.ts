@@ -76,10 +76,8 @@ test('NOVA guides every question with valid actions, related projects, back and 
       exact: true,
     })
     .click();
-  await page.getByRole('button', { name: 'Download Resume', exact: true }).last().click();
-  await expect(page.locator('.resume-dialog[open]')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.locator('.nova-dialog')).toBeVisible();
+  await expect(page.locator('.assistant-answer')).toContainText('Resume in the header');
+  await expect(page.locator('.nova-dialog .resume-dialog')).toHaveCount(0);
   await page.getByRole('button', { name: 'Start over', exact: true }).click();
   await page.locator('.nova-categories button').nth(2).click();
   await page
@@ -376,9 +374,13 @@ test('AI Lab exposes working concept variations with honest labels', async ({ pa
   await page.getByRole('button', { name: 'My AI workflow', exact: true }).click();
   await expect(page.locator('.ai-workflow-stages>div')).toHaveCount(7);
 });
-test('Resume remains review-gated and portfolio guide refuses unknown claims', async ({ page }) => {
+test('One header resume control preserves review state and the guide refuses unknown claims', async ({
+  page,
+}) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Download Resume', exact: true }).first().click();
+  await expect(page.locator('.resume-dialog')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Resume', exact: true })).toHaveCount(1);
+  await page.getByRole('button', { name: 'Resume', exact: true }).click();
   await expect(page.locator('.resume-dialog[open]')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Request my resume' })).toHaveAttribute(
     'href',
@@ -386,6 +388,7 @@ test('Resume remains review-gated and portfolio guide refuses unknown claims', a
   );
   await page.keyboard.press('Escape');
   await expect(page.locator('.resume-dialog[open]')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Resume', exact: true })).toBeFocused();
   await page.getByRole('button', { name: 'Open NOVA portfolio guide' }).click();
   await page.locator('.nova-categories button').filter({ hasText: 'Projects' }).click();
   await page.getByRole('button', { name: 'What is ZingMart?', exact: true }).click();
@@ -480,7 +483,7 @@ test('Mobile menu, dialogs and alternative lab views remain accessible', async (
   await page.keyboard.press('Tab');
   await expect(nav.getByRole('link', { name: 'Home', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Download Resume', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Resume', exact: true }).click();
   await scan();
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Open NOVA portfolio guide' }).click();

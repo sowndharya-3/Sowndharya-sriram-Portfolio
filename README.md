@@ -78,7 +78,7 @@ The site self-hosts Instrument Serif (editorial and header typography), Space Gr
 
 The corrected three-page review draft is `output/pdf/sowndharya-resume-review.pdf`. It retains the six earlier projects with the Nexlaun AI correction, preserves verified experience and education, and includes a separate page of six suggested additions, including Predictive Maintenance and Lead Management Platform. The personal phone number is excluded. Its review watermark and information qualifications are intentional.
 
-Until the owner reviews and approves the corrected PDF, resume buttons open an accessible explanation and an email request link. The original outdated PDF and the review draft are not in `public/` or the production export.
+The header contains the site's only Resume control, available on desktop and mobile. Until the owner reviews and approves the corrected PDF, it opens an accessible explanation and an email request link. NOVA directs visitors to that control. The original outdated PDF and the review draft are not in `public/` or the production export.
 
 After review, place the approved, final PDF at `public/resume/sowndharya-resume.pdf`, set `NEXT_PUBLIC_RESUME_APPROVED=true`, and rebuild. The build fails if that flag is enabled without the file. Do not simply publish the marked review draft.
 

@@ -312,7 +312,7 @@
       "category": "contact",
       "text": "Can I download your resume?",
       "shortAnswer": "The updated resume is currently being reviewed.",
-      "detailedAnswer": "You can explore my experience here or request a copy by email. A direct download becomes available once the approved resume is added to the portfolio.",
+      "detailedAnswer": "Use Resume in the header to view its availability or request a copy by email. That is the portfolio's single resume access point. A direct download becomes available there once the approved resume is added.",
       "icon": "mail",
       "projectRefs": [],
       "target": "/#experience",

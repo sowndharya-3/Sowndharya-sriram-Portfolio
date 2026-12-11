@@ -16,7 +16,7 @@ import {
   workflow,
   publicPhone,
 } from '@/data';
-import { ResumeButton, SocialLinks } from './chrome';
+import { SocialLinks } from './chrome';
 import { Reveal, Count } from './motion';
 
 export function SectionHeading({
@@ -94,8 +94,6 @@ export function HeroSection() {
           </div>
           <div className="hero-secondary">
             <SocialLinks />
-            <span />
-            <ResumeButton className="button-quiet" />
           </div>
         </div>
         <div
@@ -640,7 +638,6 @@ export function ContactSection() {
                 {publicPhone}
               </a>
             )}
-            <ResumeButton className="button-dark" />
           </div>
           <form className="contact-form" onSubmit={submit}>
             <div className="form-two">
