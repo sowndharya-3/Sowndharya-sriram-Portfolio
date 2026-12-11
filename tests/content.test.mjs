@@ -14,6 +14,8 @@ const expected = [
   'victory-educational',
   'dbs-agencies',
   'new-gen-bio-science',
+  'predictive-maintenance',
+  'lead-management-platform',
 ];
 test('NOVA answers, followups, categories and project previews resolve to known content', () => {
   const ids = guide.questions.map((q) => q.id);
@@ -35,12 +37,12 @@ test('NOVA answers, followups, categories and project previews resolve to known 
   assert.equal(data.projects[5].stack.length, 0);
   for (const item of data.education) assert.ok(expected.includes(item.projectSlug));
 });
-test('One authoritative collection contains exactly the ten approved projects in order', () => {
+test('One authoritative collection contains exactly the twelve approved projects in order', () => {
   assert.deepEqual(
     data.projects.map((p) => p.slug),
     expected,
   );
-  assert.equal(new Set(data.projects.map((p) => p.id)).size, 10);
+  assert.equal(new Set(data.projects.map((p) => p.id)).size, 12);
 });
 test('Company associations resolve to approved projects only', () => {
   for (const job of data.experience)
@@ -78,7 +80,7 @@ test('No invented project links', () => {
     assert.equal(p.repositoryUrl, null);
   }
 });
-test('Production export includes all ten case studies and metadata', async () => {
+test('Production export includes all twelve case studies and metadata', async () => {
   const routes = await readdir('out/projects');
   for (const slug of expected) {
     assert.ok(routes.includes(slug));
@@ -106,20 +108,20 @@ test('Every case study has the portable navigation payload requested by the brow
 });
 test('V3 category memberships and new-project provenance match the owner brief', () => {
   const counts = {
-    'Web Applications': 8,
+    'Web Applications': 9,
     'Mobile Applications': 2,
-    Enterprise: 4,
+    Enterprise: 5,
     'E-commerce': 4,
-    'CRM & Business Operations': 2,
+    'CRM & Business Operations': 3,
     'Generative AI': 1,
-    'Artificial Intelligence': 1,
+    'Artificial Intelligence': 2,
     Academic: 2,
   };
   for (const [category, count] of Object.entries(counts))
     assert.equal(data.projects.filter((p) => p.filters.includes(category)).length, count, category);
   assert.deepEqual(
     data.projects.map((p) => p.order),
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
   );
   for (const project of data.projects.slice(6)) {
     assert.equal(project.company, null);
@@ -131,6 +133,31 @@ test('V3 category memberships and new-project provenance match the owner brief',
   for (const slug of ['victory-educational', 'new-gen-bio-science']) {
     const p = data.projects.find((p) => p.slug === slug);
     assert.ok(p.filters.includes('Enterprise') && p.filters.includes('E-commerce'));
+  }
+});
+test('Owner-confirmed contributions preserve the separate CRM and CV annotation scopes', () => {
+  const predictive = data.projects.find((p) => p.slug === 'predictive-maintenance');
+  const lead = data.projects.find((p) => p.slug === 'lead-management-platform');
+  assert.deepEqual(predictive.contributions, [
+    'Designed the computer-vision model UI',
+    'Performed annotation work for the project',
+  ]);
+  assert.deepEqual(predictive.filters, ['Artificial Intelligence']);
+  assert.match(
+    lead.description,
+    /Designed and developed the complete CRM platform, including warehouse management/,
+  );
+  assert.equal(lead.company, null);
+  assert.equal(data.projects.find((p) => p.slug === 'crm-platform').company, 'amasQIS.ai');
+  assert.deepEqual(guide.questions.find((q) => q.id === 'projects-crm').projectRefs, [
+    'crm-platform',
+    'dbs-agencies',
+    'lead-management-platform',
+  ]);
+  for (const project of [predictive, lead]) {
+    const question = guide.questions.find((q) => q.id === `project-${project.slug}`);
+    assert.equal(question.shortAnswer, project.description);
+    assert.equal(question.target, `/projects/${project.slug}/`);
   }
 });
 test('Nexlaun spelling is canonical and the previous address is only a redirect', async () => {

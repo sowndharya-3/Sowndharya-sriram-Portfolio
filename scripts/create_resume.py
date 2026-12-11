@@ -87,10 +87,12 @@ for item in data['certifications']:
 story.append(Spacer(1,1*mm))
 story.append(p('Review note: Prepared from the supplied resume, corrected project scope and GenEdit UI Phase-I report. The V3 brief confirms the spelling Nexlaun AI. Project-specific release details require confirmation. Suggested additions follow on the next page.','SmallCustom'))
 story.append(PageBreak())
-story += [p('SUGGESTED PROJECT ADDITIONS','NameCustom'),p('Portfolio V3 - proposed resume content for owner review','SubtitleCustom')]
-story.append(p('These additions are based on the owner-supplied V3 brief. They are not assigned to employers or dates, and no unverified technologies, metrics or deployment results are included. This review draft has not been published.'))
+story += [p('SUGGESTED PROJECT ADDITIONS','NameCustom'),p('Portfolio additions - proposed resume content for owner review','SubtitleCustom')]
+story.append(p('These additions reflect the V3 brief and the owner\'s 11 December 2026 project clarification. Employers, dates, tools and release details have not been supplied. This review draft has not been published.'))
 for project in data['projects'][6:]:
-    story += [section(project['title']),p(project['role'],'RoleCustom'),p(project['description']),p('Industry: '+project['industry'],'SmallCustom'),p('Confirm before publication: project dates, employer where applicable, technology stack and specific feature ownership.','SmallCustom')]
+    story.append(KeepTogether([section(project['title']),p(project['roleLabel'],'RoleCustom'),p(project['description']),p('Industry: '+project['industry'],'SmallCustom')]))
+story.append(Spacer(1, 3*mm))
+story.append(p('Review note: Lead Management Platform is separate from CRM Platform and DBS Agencies. Predictive Maintenance contributions are CV model UI design and annotation work; model development is not claimed. Confirm project dates, employer where applicable, exact tools and release details before final publication.','SmallCustom'))
 
 doc = SimpleDocTemplate(str(output), pagesize=(210*mm,297*mm), rightMargin=19*mm, leftMargin=19*mm, topMargin=19*mm, bottomMargin=24*mm, title='Sowndharya S - Corrected Resume - Review Draft', author='Sowndharya S')
 doc.build(story,onFirstPage=footer,onLaterPages=footer)

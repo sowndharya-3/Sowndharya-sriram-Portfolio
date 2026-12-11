@@ -12,6 +12,8 @@ const slugs = [
   'victory-educational',
   'dbs-agencies',
   'new-gen-bio-science',
+  'predictive-maintenance',
+  'lead-management-platform',
 ];
 test('Touch visitors get stable skills, no cursor follower and working NOVA navigation', async ({
   browser,
@@ -196,7 +198,7 @@ test('Skills remain selectable and experience areas are interactive without hero
   await expect(page.locator('.experience-detail li')).toHaveCount(1);
   await expect(page.locator('.experience-detail li')).toContainText('SOL.AI');
 });
-test('All routes load, with the exact ten projects and working next-project navigation', async ({
+test('All routes load, with the exact twelve projects and working next-project navigation', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -206,7 +208,7 @@ test('All routes load, with the exact ten projects and working next-project navi
     if (response.status() >= 400) failedRequests.push(response.url());
   });
   await page.goto('/');
-  await expect(page.locator('.project-index-item')).toHaveCount(10);
+  await expect(page.locator('.project-index-item')).toHaveCount(12);
   for (let i = 0; i < slugs.length; i++) {
     const response = await page.goto(`/projects/${slugs[i]}/`);
     expect(response?.status()).toBe(200);
@@ -231,15 +233,15 @@ test('Filtering preserves project identity and supports every category', async (
   await page.goto('/');
   const filters = page.getByRole('group', { name: 'Filter projects' });
   for (const [name, count] of [
-    ['Web Applications', 8],
+    ['Web Applications', 9],
     ['Mobile Applications', 2],
-    ['Enterprise', 4],
+    ['Enterprise', 5],
     ['E-commerce', 4],
-    ['CRM & Business Operations', 2],
+    ['CRM & Business Operations', 3],
     ['Generative AI', 1],
     ['Academic', 2],
-    ['Artificial Intelligence', 1],
-    ['All', 10],
+    ['Artificial Intelligence', 2],
+    ['All', 12],
   ] as const) {
     await filters.getByRole('button', { name, exact: true }).click();
     await expect(page.locator('.project-index-item')).toHaveCount(count);
@@ -264,9 +266,9 @@ test('V3 search, cyclic previews and corrected-route redirects work', async ({ p
   await search.fill('no matching project');
   await expect(page.locator('.project-empty')).toBeVisible();
   await page.getByRole('button', { name: 'Show all projects', exact: true }).click();
-  await expect(page.locator('.project-index-item')).toHaveCount(10);
+  await expect(page.locator('.project-index-item')).toHaveCount(12);
   await page.getByRole('button', { name: 'Previous project preview', exact: true }).click();
-  await expect(page.locator('.project-stage-copy h3')).toHaveText('New Gen bio science');
+  await expect(page.locator('.project-stage-copy h3')).toHaveText('Lead Management Platform');
   await page.getByRole('button', { name: 'Next project preview', exact: true }).click();
   await expect(page.locator('.project-stage-copy h3')).toHaveText('Matrimonial');
   const response = await request.get('/projects/nexlon-ai/', { maxRedirects: 0 });

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { projects, type Project } from '@/data';
 import { CommerceVisual } from './commerce-visuals';
+import { OperationsVisual } from './operations-visuals';
 
 function WindowBar({ name }: { name: string }) {
   return (
@@ -350,6 +351,7 @@ export function ProjectVisual({
         </>
       )}
       <CommerceVisual slug={slug} />
+      <OperationsVisual slug={slug} />
       <span className="concept-label">Conceptual interface · not a production screenshot</span>
     </div>
   );

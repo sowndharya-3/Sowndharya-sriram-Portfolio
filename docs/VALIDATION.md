@@ -1,6 +1,6 @@
 ﻿# Validation record — V2
 
-Current V3 validation is recorded in [V3-IMPLEMENTATION.md](V3-IMPLEMENTATION.md). The V2 results below are historical. V3 expands the collection to ten projects and uses the corrected Nexlaun AI name and custom SS identity.
+Current validation is recorded in [V3-IMPLEMENTATION.md](V3-IMPLEMENTATION.md). The V2 results below are historical. V3 and the subsequent owner additions expand the collection to twelve projects, using the corrected Nexlaun AI name and custom SS identity.
 
 Validated locally on Windows on 10 December 2026 against the production static export.
 

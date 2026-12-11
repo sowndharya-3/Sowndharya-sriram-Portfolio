@@ -16,7 +16,7 @@
       "id": "projects",
       "name": "Projects",
       "icon": "layers",
-      "description": "10 selected pieces of work"
+      "description": "12 selected pieces of work"
     },
     {
       "id": "academic",
@@ -126,8 +126,8 @@
       "id": "projects-all",
       "category": "projects",
       "text": "What projects have you developed?",
-      "shortAnswer": "My portfolio showcases ten selected professional and academic projects.",
-      "detailedAnswer": "The collection spans full-stack development, mobile applications, enterprise software, CRM platforms, e-commerce, artificial intelligence and Generative AI. Select a project below to explore its purpose, my role and the documented scope.",
+      "shortAnswer": "My portfolio showcases twelve selected professional and academic projects.",
+      "detailedAnswer": "The collection spans web and mobile development, enterprise software, CRM and warehouse management, e-commerce, computer-vision UI design and annotation, artificial intelligence and Generative AI. Select a project below to explore its purpose and my confirmed contribution.",
       "icon": "layers",
       "projectRefs": [
         "matrimonial",
@@ -139,11 +139,17 @@
         "ghoster",
         "victory-educational",
         "dbs-agencies",
-        "new-gen-bio-science"
+        "new-gen-bio-science",
+        "predictive-maintenance",
+        "lead-management-platform"
       ],
       "target": "/#projects",
       "action": "Explore all projects",
-      "followups": ["projects-ecommerce", "projects-enterprise", "projects-crm"]
+      "followups": [
+        "project-predictive-maintenance",
+        "project-lead-management-platform",
+        "projects-crm"
+      ]
     },
     {
       "id": "project-matrimonial",
@@ -332,9 +338,15 @@
       "action": "Explore projects",
       "id": "projects-enterprise",
       "text": "What enterprise projects have you worked on?",
-      "shortAnswer": "CRM Platform, DBS Agencies, Victory Educational and New Gen bio science.",
-      "detailedAnswer": "My enterprise-oriented experience involves business operations, customer relationship management, regular order tracking and professional digital commerce experiences.",
-      "projectRefs": ["crm-platform", "dbs-agencies", "victory-educational", "new-gen-bio-science"],
+      "shortAnswer": "CRM Platform, DBS Agencies, Lead Management Platform, Victory Educational and New Gen bio science.",
+      "detailedAnswer": "These projects cover CRM, regular order tracking, warehouse management and digital commerce. Lead Management Platform is a separate project for which I designed and developed the complete CRM, including warehouse management.",
+      "projectRefs": [
+        "crm-platform",
+        "dbs-agencies",
+        "victory-educational",
+        "new-gen-bio-science",
+        "lead-management-platform"
+      ],
       "followups": ["projects-crm", "project-dbs-agencies", "projects-ecommerce"]
     },
     {
@@ -344,10 +356,10 @@
       "action": "Explore projects",
       "id": "projects-crm",
       "text": "Have you developed CRM applications?",
-      "shortAnswer": "Yes. CRM Platform and DBS Agencies are two separate CRM-related projects.",
-      "detailedAnswer": "CRM Platform was developed during my professional experience at amasQIS.ai. DBS Agencies is a separate business operations application focused on regular order tracking; its employer and dates have not been assigned without confirmation.",
-      "projectRefs": ["crm-platform", "dbs-agencies"],
-      "followups": ["project-crm", "project-dbs-agencies", "projects-enterprise"]
+      "shortAnswer": "Yes. CRM Platform, DBS Agencies and Lead Management Platform are three separate CRM-related projects.",
+      "detailedAnswer": "CRM Platform belongs to my amasQIS.ai experience. DBS Agencies focuses on regular order tracking. I designed and developed the entire Lead Management Platform, including warehouse management. Employer and date details for the latter two projects have not been assigned without confirmation.",
+      "projectRefs": ["crm-platform", "dbs-agencies", "lead-management-platform"],
+      "followups": ["project-crm", "project-dbs-agencies", "project-lead-management-platform"]
     },
     {
       "category": "projects",
@@ -396,6 +408,30 @@
       "detailedAnswer": "New Gen bio science is a professional business website and e-commerce platform for a biosciences company focused on animal health-related products. The experience combines corporate communication, structured product information and digital commerce, with poultry and ruminant categories helping organize the catalogue.",
       "projectRefs": ["new-gen-bio-science"],
       "followups": ["projects-ecommerce", "projects-all"]
+    },
+    {
+      "id": "project-predictive-maintenance",
+      "category": "projects",
+      "text": "What is Predictive Maintenance?",
+      "shortAnswer": "Designed the UI for a computer-vision model and contributed annotation work for a predictive maintenance project.",
+      "detailedAnswer": "For Predictive Maintenance, I designed the computer-vision model UI and performed annotation work. My contribution connects interface design with the hands-on work of labelling visual material.",
+      "icon": "research",
+      "projectRefs": ["predictive-maintenance"],
+      "target": "/projects/predictive-maintenance/",
+      "action": "Explore Predictive Maintenance",
+      "followups": ["skills-ai", "projects-all"]
+    },
+    {
+      "id": "project-lead-management-platform",
+      "category": "projects",
+      "text": "What is Lead Management Platform?",
+      "shortAnswer": "Designed and developed the complete CRM platform, including warehouse management.",
+      "detailedAnswer": "Lead Management Platform brings CRM and warehouse management into one application. I designed and developed the entire platform. It is a separate project from CRM Platform and DBS Agencies.",
+      "icon": "layers",
+      "projectRefs": ["lead-management-platform"],
+      "target": "/projects/lead-management-platform/",
+      "action": "Explore Lead Management Platform",
+      "followups": ["projects-crm", "projects-enterprise"]
     }
   ]
 }

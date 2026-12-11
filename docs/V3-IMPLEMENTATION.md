@@ -4,32 +4,34 @@ Implemented in the existing portfolio on 10 December 2026. The later chat instru
 
 ## Project collection and navigation
 
-`src/data/content.json` contains exactly ten unique records in the requested order: Matrimonial, GenEdit UI, SOL.AI, CRM Platform, ZingMart, Nexlaun AI, Ghoster, Victory Educational, DBS Agencies and New Gen bio science. Each record supplies its order, categories, industry, role, scope, technology status, asset classification, case-study content, related questions and confirmed links. New projects have no invented employer, date, stack, deployment status or external link.
+`src/data/content.json` contains twelve unique records in the requested order: Matrimonial, GenEdit UI, SOL.AI, CRM Platform, ZingMart, Nexlaun AI, Ghoster, Victory Educational, DBS Agencies, New Gen bio science, Predictive Maintenance and Lead Management Platform. The final two were added following owner clarification on 11 December 2026. Each record supplies its order, categories, industry, role, scope, technology status, asset classification, case-study content, related questions and confirmed links. New projects have no invented employer, date, stack, deployment status or external link.
 
 The browser retains one selected preview. Nine category filters use dataset-derived counts and a sliding active background. The selectors have category icons, numbering, active borders, bounded pointer tilt and lighting. Search covers names, descriptions, industries and categories. Previous/Next wraps within the filtered results. Empty searches have a reset action. Mobile filters scroll horizontally; selectors use two columns. Screen readers receive the current result count and preview title.
 
 | Filter                    | Projects |
 | ------------------------- | -------: |
-| All                       |       10 |
-| Web Applications          |        8 |
+| All                       |       12 |
+| Web Applications          |        9 |
 | Mobile Applications       |        2 |
-| Enterprise                |        4 |
+| Enterprise                |        5 |
 | E-commerce                |        4 |
-| CRM & Business Operations |        2 |
+| CRM & Business Operations |        3 |
 | Generative AI             |        1 |
-| Artificial Intelligence   |        1 |
+| Artificial Intelligence   |        2 |
 | Academic                  |        2 |
 
-These are verification results, not counts hardcoded into the UI. Victory Educational and New Gen bio science belong to both Enterprise and E-commerce. DBS Agencies remains separate from CRM Platform.
+These counts derive from the dataset. Victory Educational and New Gen bio science belong to both Enterprise and E-commerce. CRM Platform, DBS Agencies and Lead Management Platform remain three separate projects. Predictive Maintenance belongs to Artificial Intelligence; its confirmed role is UI design and annotation, with no model-development claim.
 
 ## Case studies and concept visuals
 
-All ten routes include an introduction, overview, objective/challenge, role and contributions, approach, illustrative user journey, documented scope, technology status, outcome, sources and previous/next navigation. The four new presentations are distinct:
+All twelve routes include an introduction, overview, objective/challenge, role and contributions, approach, illustrative user journey, documented scope, technology status, outcome, sources and previous/next navigation. The six added presentations are distinct:
 
 - Ghoster: dark lifestyle storefront, original apparel silhouettes and a mobile product concept.
 - Victory Educational: editorial publication storefront, fictional book covers and a mobile catalogue.
 - DBS Agencies: a structured operations dashboard with fictional order IDs, illustrative statuses and a workflow overlay.
 - New Gen bio science: corporate commerce, poultry/ruminant categories and generic product packaging with no medical or efficacy claims.
+- Predictive Maintenance: a computer-vision review workspace with an original SVG sample object, illustrative annotation region and review notes. No model inference or real dataset is shown.
+- Lead Management Platform: a CRM workspace with fictional lead records and an illustrative warehouse area. Preview stages and graphics are presentation choices rather than claims about delivered subfeatures.
 
 All previews are explicitly labelled as concepts, not production screenshots. They use HTML/CSS/SVG and reuse the existing motion library; no runtime dependency or heavy 3D library was added. Only the selected project is mounted in the main explorer. NOVA and academic demonstrations retain their existing lazy loading. New motion consists of short transitions and hover interactions, with static reduced-motion alternatives.
 
@@ -47,17 +49,17 @@ Six SVG variations, the favicon and the social preview are included. Header and 
 
 ## NOVA, professional content and resume
 
-NOVA retains six categories and now includes 29 curated questions. All ten projects are selectable from the collection answer. E-commerce, enterprise, CRM and each new project have answers, followups and direct project navigation. The guide uses no external AI model.
+NOVA retains six categories and now includes 31 curated questions. All twelve projects are selectable from the collection answer. E-commerce, enterprise, CRM and each new project have answers, followups and direct project navigation. The guide uses no external AI model.
 
 The introduction covers the expanded industries. Featured-project highlights derive the value from `projects.length`. Experience duration, employers, education, contact details and professional history remain unchanged.
 
-The private resume review PDF has three pages: professional background, the existing selected work with the Nexlaun correction, and a separate page of four suggested project additions. It was regenerated and visually inspected. It remains outside `public/` and requires owner approval before public downloading is enabled.
+The private resume review PDF has three pages: professional background, the existing selected work with the Nexlaun correction, and a separate page of six suggested project additions. It remains outside `public/` and requires owner approval before public downloading is enabled.
 
 ## Validation and build portability
 
-The production build and TypeScript validation passed. All 11 content/export checks and 24 browser tests passed during V3 validation. Browser coverage includes all 29 NOVA answers, new project links, all filters, search, previous/next previews, the old-route redirect, existing demos, theme/motion persistence, contact and review-resume behavior.
+The production build and TypeScript validation passed. All 12 content/export checks and 24 browser tests passed after adding the two projects on 11 December 2026. Browser coverage includes all 31 NOVA answers, new project links, all filters, search, previous/next previews, the old-route redirects, existing demos, theme/motion persistence, contact and review-resume behavior. Nine affected browser checks passed again after the final preview layout and copy refinements.
 
-No horizontal page overflow was found across home and ten case studies at 360, 390, 768, 1024, 1440 and 1920 pixels: 66 route/viewport combinations. An additional 24 selected-preview checks covered all four new projects at those widths. Desktop navigation had no overlap. Existing WCAG checks passed in both themes and in mobile menus/dialogs.
+No horizontal page overflow was found across home and twelve case studies at 360, 390, 768, 1024, 1440 and 1920 pixels: 78 route/viewport combinations. An additional 24 checks covered both new previews on the home and case-study pages at those widths; their internal content also fits without clipping. Existing WCAG checks passed in both themes and in mobile menus/dialogs. All three pages of the refreshed private resume draft were rendered and visually inspected.
 
 The Windows OneDrive workspace retains compiler cache to avoid the previously observed cleanup issue. V3 exposed a second issue: the export phase could read the previous prerender manifest and omit new routes. `scripts/prepare-build.mjs` invalidates only that generated manifest before a build in this environment. The existing Windows navigation-payload normalization remains in place. Export checks now verify every canonical route and its client-navigation payload.
 
@@ -65,7 +67,7 @@ Final follow-up checks also passed: four affected interaction tests, all four ne
 
 ## Missing evidence
 
-See `CONTENT-REVIEW.md` for the full evidence table. The four new projects still need approved screenshots, feature-level records, exact technology stacks, dates, employer associations where applicable, release status and public URLs/repositories. Victory needs real approved book covers; Neugen needs approved product copy and imagery; DBS needs anonymized screenshots. No production capabilities beyond the supplied scope have been inferred from the conceptual artwork.
+See `CONTENT-REVIEW.md` for the full evidence table. The six added projects still need approved screenshots, feature-level records, exact technology stacks, dates, employer associations where applicable, release status and public URLs/repositories. Victory needs real approved book covers; New Gen bio science needs approved product copy and imagery; DBS and Lead Management need anonymized screenshots. Predictive Maintenance needs permitted annotation examples and guidelines. No production capabilities beyond the supplied scope have been inferred from the conceptual artwork.
 
 The site is running locally. No public deployment or external communication was performed.
 

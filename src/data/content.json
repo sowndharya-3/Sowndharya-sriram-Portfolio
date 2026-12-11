@@ -573,6 +573,119 @@
         "screenshots": []
       },
       "relatedQuestions": ["project-new-gen-bio-science"]
+    },
+    {
+      "id": "11",
+      "order": 11,
+      "slug": "predictive-maintenance",
+      "title": "Predictive Maintenance",
+      "fullTitle": "Predictive Maintenance — CV Model UI & Annotation",
+      "category": "Computer vision · interface design & annotation",
+      "classification": "CV interface & annotation",
+      "company": null,
+      "filters": ["Artificial Intelligence"],
+      "accent": "#b4c6ea",
+      "headline": "Making visual intelligence easier to work with.",
+      "description": "Designed the UI for a computer-vision model and contributed annotation work for a predictive maintenance project.",
+      "overview": "For Predictive Maintenance, I designed the computer-vision model UI and performed annotation work. My contribution connects interface design with the hands-on work of labelling visual material.",
+      "problem": "Computer-vision workflows need clear interfaces for working with visual information. Annotation work also requires attention to the material being labelled. The original screens and annotation guidelines are needed to describe the specific workflow in more detail.",
+      "solution": "UI design for the CV model, supported by hands-on annotation work. The portfolio preview illustrates a possible frame-review workspace while keeping the confirmed contribution distinct from model development.",
+      "role": "CV model UI design and annotation work.",
+      "roleLabel": "UI design & data annotation",
+      "contributions": [
+        "Designed the computer-vision model UI",
+        "Performed annotation work for the project"
+      ],
+      "verifiedScope": [
+        "Predictive maintenance project context",
+        "Computer-vision model UI design",
+        "Annotation work"
+      ],
+      "approach": "The conceptual presentation separates the visual sample, annotation region and review notes to communicate the relationship between interface design and annotation. Its labels and sample frame are illustrative; they do not reproduce the original application or a real dataset.",
+      "workflow": [
+        "Review a visual sample",
+        "Identify the region of interest",
+        "Apply an annotation",
+        "Review the label"
+      ],
+      "workflowLabel": "Illustrative annotation journey",
+      "stack": [],
+      "status": "UI design & annotation confirmed · release details unverified",
+      "outcome": "Experience connecting a model-facing interface with annotation work. The confirmed scope is UI design and annotation. Model architecture, training, accuracy, dataset size, production use and measured maintenance outcomes have not been supplied.",
+      "industry": "Predictive maintenance",
+      "technologyStatus": "Project tools not yet confirmed",
+      "evidence": "Owner clarification on 11 December 2026 confirms CV model UI design and annotation work. Original screens, annotation guidelines and technical records were not supplied.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "assets": {
+        "kind": "concept",
+        "preview": "predictive-maintenance",
+        "screenshots": []
+      },
+      "relatedQuestions": ["project-predictive-maintenance"],
+      "missing": [
+        "Approved UI screenshots and permitted annotation examples",
+        "Annotation tools, label guidelines and exact UI scope",
+        "Project dates, employer association and release status",
+        "Confirmed public links and technical documentation"
+      ]
+    },
+    {
+      "id": "12",
+      "order": 12,
+      "slug": "lead-management-platform",
+      "title": "Lead Management Platform",
+      "fullTitle": "Lead Management Platform — CRM & Warehouse Management",
+      "category": "CRM · lead & warehouse management",
+      "classification": "CRM & warehouse platform",
+      "company": null,
+      "filters": ["Enterprise", "CRM & Business Operations", "Web Applications"],
+      "accent": "#b6d6d1",
+      "headline": "From lead management to warehouse operations.",
+      "description": "Designed and developed the complete CRM platform, including warehouse management.",
+      "overview": "Lead Management Platform brings CRM and warehouse management into one application. I designed and developed the entire platform. It is a separate project from CRM Platform and DBS Agencies.",
+      "problem": "A CRM platform that includes warehouse management needs a coherent interface across customer-facing and operational work. The design needs to make the different areas understandable within one application.",
+      "solution": "End-to-end design and development of the CRM platform, with warehouse management included in its scope. The case-study concept shows lead and warehouse areas together without assuming undocumented integrations or specific modules.",
+      "role": "Designed and developed the complete CRM platform, including warehouse management.",
+      "roleLabel": "UI/UX design & full-platform development",
+      "contributions": [
+        "Designed the complete CRM platform",
+        "Developed the complete CRM platform",
+        "Included warehouse management in the application"
+      ],
+      "verifiedScope": [
+        "Lead Management Platform as a separate project",
+        "Complete CRM platform design and development",
+        "Warehouse management functionality"
+      ],
+      "approach": "The conceptual workspace uses a shared navigation structure for lead and warehouse areas. It explores how a consistent interface can support different business tasks. Illustrative lead stages and warehouse graphics are presentation choices, not a specification of the delivered system.",
+      "workflow": [
+        "Open the CRM workspace",
+        "Review lead-related work",
+        "Access warehouse management",
+        "Continue the operational workflow"
+      ],
+      "workflowLabel": "Illustrative platform journey",
+      "stack": [],
+      "status": "Design & development confirmed · release details unverified",
+      "outcome": "Complete CRM design and development experience extending into warehouse management. Specific technologies, permissions, integrations, warehouse subfeatures, deployment details and measured business outcomes require original project records.",
+      "industry": "Lead management & warehouse operations",
+      "technologyStatus": "Project stack not yet confirmed",
+      "evidence": "Owner clarification on 11 December 2026 confirms complete CRM design/development and warehouse management. A follow-up explicitly confirms that this is a separate project. Original screenshots and technical records were not supplied.",
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "assets": {
+        "kind": "concept",
+        "preview": "lead-management-platform",
+        "screenshots": []
+      },
+      "relatedQuestions": ["project-lead-management-platform", "projects-crm"],
+      "missing": [
+        "Approved CRM and warehouse screenshots",
+        "Exact technology stack and feature-level implementation details",
+        "Project dates, employer association and deployment status",
+        "Confirmed public links and integration records"
+      ]
     }
   ],
   "experience": [

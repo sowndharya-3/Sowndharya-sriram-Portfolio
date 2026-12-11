@@ -29,12 +29,12 @@ The build also normalizes generated navigation cache filenames when building on 
 ## What's included
 
 - Responsive home page, professional highlights, About, experience, education, certifications and contact.
-- Exactly ten project records in the approved order, with nine filters, live category counts, search, a compact selector grid and ten static case-study routes.
+- Twelve project records in the approved order, with nine filters, live category counts, search, a compact selector grid and twelve static case-study routes.
 - Original HTML/CSS project mockups, each explicitly labelled as conceptual.
 - Dark and light themes, saved full/reduced motion preferences, an animated active-section indicator.
 - Interactive skill nodes, categorized static skills, and a nine-stage development workflow.
 - Academic research switcher, GenEdit UI customization/review workspace and a Nexlaun AI marketing simulation, plus six structured prompts and an AI development workflow.
-- NOVA, an original CSS robot with six guided topic categories, 29 curated answers, related project previews, followups, search and direct navigation. Its panel loads on demand; it makes no model calls.
+- NOVA, an original CSS robot with six guided topic categories, 31 curated answers, related project previews, followups, search and direct navigation. Its panel loads on demand; it makes no model calls.
 - Layered project previews and a desktop cursor follower. The hero technology bubbles and floating Jump to navigation have been removed at the owner's request. Native pointer behavior remains available; touch and reduced-motion visitors get stable alternatives.
 - A validated contact form that prepares a mailto draft. It never claims to send mail; the visitor sends from their email app.
 - Keyboard navigation, native modal focus handling, visible focus indicators and reduced-motion support.
@@ -45,13 +45,14 @@ The V3 implementation and missing evidence are recorded in `docs/V3-IMPLEMENTATI
 
 ## Content and components
 
-`src/data/content.json` is the source of truth for the person, ten projects, companies, skills, education, certifications and process. Both the site and resume generator use it. Update confirmed facts here first, then review the corresponding curated answers in `src/data/guide.json`.
+`src/data/content.json` is the source of truth for the person, twelve projects, companies, skills, education, certifications and process. Both the site and resume generator use it. Update confirmed facts here first, then review the corresponding curated answers in `src/data/guide.json`.
 
 ```text
 src/app/                         Home, case studies, metadata and design tokens
 src/components/chrome.tsx        Navigation, resume state, footer
 src/components/sections.tsx      Main reusable portfolio sections
 src/components/project-visual.tsx  Project-specific conceptual interface artworks
+src/components/operations-visuals.tsx CV annotation and CRM/warehouse concept artworks
 src/components/project-showcase.tsx Compact filtered project browser
 src/components/academic-showcase.tsx UG/PG research and on-demand case demos
 src/components/research-demos.tsx  GenEdit and Nexlaun simulations
@@ -74,7 +75,7 @@ The site self-hosts Instrument Serif (editorial and header typography), Space Gr
 
 ## Resume review and downloads
 
-The corrected three-page review draft is `output/pdf/sowndharya-resume-review.pdf`. It retains the six earlier projects with the Nexlaun AI correction, preserves verified experience and education, and includes a separate page of suggested additions for the four V3 projects. The personal phone number is excluded. Its review watermark and information qualifications are intentional.
+The corrected three-page review draft is `output/pdf/sowndharya-resume-review.pdf`. It retains the six earlier projects with the Nexlaun AI correction, preserves verified experience and education, and includes a separate page of six suggested additions, including Predictive Maintenance and Lead Management Platform. The personal phone number is excluded. Its review watermark and information qualifications are intentional.
 
 Until the owner reviews and approves the corrected PDF, resume buttons open an accessible explanation and an email request link. The original outdated PDF and the review draft are not in `public/` or the production export.
 
@@ -93,7 +94,7 @@ Review rendered pages after any change. The script writes only to `output/pdf/`.
 
 No credentials or environment variables are required locally. `.env.example` documents optional settings. Add a `.env.local` file when needed:
 
-- `SITE_URL`: the approved HTTPS origin, without a path. Enables canonical URLs, absolute Open Graph image URLs, all eleven sitemap entries and indexable robots metadata. Without it, the local build is deliberately `noindex` and its sitemap is empty.
+- `SITE_URL`: the approved HTTPS origin, without a path. Enables canonical URLs, absolute Open Graph image URLs, all thirteen sitemap entries and indexable robots metadata. Without it, the local build is deliberately `noindex` and its sitemap is empty.
 - `NEXT_PUBLIC_RESUME_APPROVED`: set to `true` only after the corrected resume is reviewed and the final file is installed.
 - `NEXT_PUBLIC_CONTACT_PHONE`: optional public phone; absent by default. Never put a private number in a public setting unintentionally.
 

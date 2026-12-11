@@ -15,6 +15,8 @@ import {
   ShoppingBasket,
   Sparkles,
   Sun,
+  ScanLine,
+  Warehouse,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { projects, projectFilters } from '@/data';
@@ -33,6 +35,8 @@ const icons: Record<string, typeof Heart> = {
   'victory-educational': BookOpen,
   'dbs-agencies': ListChecks,
   'new-gen-bio-science': FlaskConical,
+  'predictive-maintenance': ScanLine,
+  'lead-management-platform': Warehouse,
 };
 
 export function ProjectShowcase() {
