@@ -136,7 +136,7 @@
       "fullTitle": "SOL.AI",
       "category": "Sustainable energy · web application",
       "classification": "Professional project",
-      "company": "amasQIS.ai",
+      "company": "MS Skills",
       "filters": ["Web Applications"],
       "accent": "#b8cba7",
       "headline": "Complex energy. Clear experiences.",
@@ -191,7 +191,7 @@
       "fullTitle": "CRM Platform",
       "category": "Enterprise software · full-stack development",
       "classification": "Professional project",
-      "company": "amasQIS.ai",
+      "company": "MS Skills",
       "filters": ["Enterprise", "CRM & Business Operations", "Web Applications"],
       "accent": "#c1d3e6",
       "headline": "Business complexity, thoughtfully organized.",
@@ -248,7 +248,7 @@
       "fullTitle": "ZingMart – Grocery Application",
       "category": "Grocery commerce · mobile experience",
       "classification": null,
-      "company": null,
+      "company": "seo9ine",
       "filters": ["Mobile Applications", "E-commerce"],
       "accent": "#d5dcaa",
       "headline": "Everyday essentials. Effortless possibilities.",
@@ -346,7 +346,7 @@
     {
       "id": "07",
       "fullTitle": "Ghoster",
-      "company": null,
+      "company": "seo9ine",
       "slug": "ghoster",
       "title": "Ghoster",
       "category": "Fashion & lifestyle commerce",
@@ -403,7 +403,7 @@
     {
       "id": "08",
       "fullTitle": "Victory Educational",
-      "company": null,
+      "company": "seo9ine",
       "slug": "victory-educational",
       "title": "Victory Educational",
       "category": "Educational business & commerce",
@@ -461,7 +461,7 @@
     {
       "id": "09",
       "fullTitle": "DBS Agencies",
-      "company": null,
+      "company": "seo9ine",
       "slug": "dbs-agencies",
       "title": "DBS Agencies",
       "category": "CRM & business operations",
@@ -519,7 +519,7 @@
     {
       "id": "10",
       "fullTitle": "New Gen bio science",
-      "company": null,
+      "company": "seo9ine",
       "slug": "new-gen-bio-science",
       "title": "New Gen bio science",
       "category": "Biosciences business & commerce",
@@ -582,7 +582,7 @@
       "fullTitle": "Predictive Maintenance — CV Model UI & Annotation",
       "category": "Computer vision · interface design & annotation",
       "classification": "CV interface & annotation",
-      "company": null,
+      "company": "MS Skills",
       "filters": ["Artificial Intelligence"],
       "accent": "#b4c6ea",
       "headline": "Making visual intelligence easier to work with.",
@@ -638,7 +638,7 @@
       "fullTitle": "Lead Management Platform — CRM & Warehouse Management",
       "category": "CRM · lead & warehouse management",
       "classification": "CRM & warehouse platform",
-      "company": null,
+      "company": "MS Skills",
       "filters": ["Enterprise", "CRM & Business Operations", "Web Applications"],
       "accent": "#b6d6d1",
       "headline": "From lead management to warehouse operations.",
@@ -700,7 +700,14 @@
         "Work on REST API and third-party integrations, multi-role workflows, functional testing and deployment coordination.",
         "Apply Generative AI to coding, debugging, testing and development workflows."
       ],
-      "projectSlugs": ["matrimonial"]
+      "projectSlugs": [
+        "matrimonial",
+        "zingmart",
+        "ghoster",
+        "victory-educational",
+        "dbs-agencies",
+        "new-gen-bio-science"
+      ]
     },
     {
       "company": "amasQIS.ai",
@@ -713,7 +720,7 @@
         "Handled responsive interfaces, integration, issue resolution and manual and functional testing.",
         "Created structured AI prompts for requirements, documentation and testing."
       ],
-      "projectSlugs": ["sol-ai", "crm-platform"]
+      "projectSlugs": []
     }
   ],
   "skillGroups": [
@@ -863,6 +870,35 @@
     {
       "title": "Support & Improvements",
       "description": "Resolve issues, gather feedback and refine the product as needs evolve."
+    }
+  ],
+  "projectAttributions": [
+    {
+      "company": "seo9ine",
+      "type": "Professional projects",
+      "projectSlugs": [
+        "matrimonial",
+        "zingmart",
+        "ghoster",
+        "victory-educational",
+        "dbs-agencies",
+        "new-gen-bio-science"
+      ]
+    },
+    {
+      "company": "MS Skills",
+      "type": "Professional projects",
+      "projectSlugs": [
+        "sol-ai",
+        "crm-platform",
+        "predictive-maintenance",
+        "lead-management-platform"
+      ]
+    },
+    {
+      "type": "Academic / personal projects",
+      "projectSlugs": ["genedit-ui", "nexlaun-ai"],
+      "label": "Personal & Academic"
     }
   ]
 }

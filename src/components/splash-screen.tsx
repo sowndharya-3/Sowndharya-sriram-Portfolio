@@ -4,12 +4,7 @@ import { BrandMark } from './brand-mark';
 // The default CSS hides the overlay, so a blocked script or storage still opens the site.
 export const introScript = `(() => {
   const root = document.documentElement;
-  try {
-    const key = 'portfolio-intro-seen';
-    if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, '1');
-  } catch { return; }
-  if (location.hash || root.dataset.motion !== 'full' || document.hidden) return;
+  if (root.dataset.motion !== 'full' || document.hidden) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches) return;
   const controller = new AbortController();

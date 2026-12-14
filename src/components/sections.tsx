@@ -5,11 +5,22 @@ import Image from 'next/image';
 import { motion } from 'motion/react';
 import { useMotionPreference } from './motion-preferences';
 import { useAmbient } from './immersive';
-import { Check, ChevronDown, Code2, Copy, Layers3, MapPin, Plus, Sparkles } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Code2,
+  Copy,
+  Layers3,
+  MapPin,
+  Plus,
+  Sparkles,
+} from 'lucide-react';
 import {
   certifications,
   education,
   experience,
+  projectAttributions,
   person,
   projects,
   skillGroups,
@@ -313,16 +324,41 @@ export function ExperienceTimeline() {
                         ))}
                     </ul>
                   </details>
-                  <div className="experience-projects">
-                    {job.projectSlugs.map((slug) => (
-                      <Link key={slug} href={`/projects/${slug}/`}>
-                        {projects.find((p) => p.slug === slug)?.title}
-                      </Link>
-                    ))}
-                  </div>
                 </div>
               </Reveal>
             ))}
+        </div>
+        <div className="experience-attributions">
+          <div className="experience-attributions-heading">
+            <span className="eyebrow">PROJECT ATTRIBUTION</span>
+            <h3>Work, by collaboration.</h3>
+          </div>
+          <div className="experience-attribution-grid">
+            {projectAttributions.map((group) => (
+              <article className="experience-attribution" key={group.label ?? group.company}>
+                <div className="experience-attribution-heading">
+                  <span className="experience-attribution-type">{group.type}</span>
+                  <span className="experience-attribution-count">
+                    {String(group.projectSlugs.length).padStart(2, '0')}
+                  </span>
+                </div>
+                <h4>{group.label ?? group.company}</h4>
+                <ul>
+                  {group.projectSlugs.map((slug) => {
+                    const project = projects.find((item) => item.slug === slug)!;
+                    return (
+                      <li key={slug}>
+                        <Link href={`/projects/${slug}/`}>
+                          <span>{project.title}</span>
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -697,9 +733,11 @@ export function ContactSection() {
             <p className="form-status" role={state === 'error' ? 'alert' : 'status'}>
               {status}
             </p>
-            <a className="text-link" href={draft || `mailto:${person.email}`}>
-              {draft ? 'Open your message in your email app to send it' : 'Email me directly'}
-            </a>
+            {draft && (
+              <a className="text-link" href={draft}>
+                Open your message in your email app to send it
+              </a>
+            )}
           </form>
         </div>
       </div>

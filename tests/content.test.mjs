@@ -54,11 +54,35 @@ test('Company associations resolve to approved projects only', () => {
       assert.equal(data.projects.find((p) => p.slug === slug).company, job.company);
     }
 });
+test('Every project has one requested professional or academic attribution', () => {
+  assert.equal(data.projectAttributions.length, 3);
+  const assigned = data.projectAttributions.flatMap((group) =>
+    group.projectSlugs.map((slug) => ({ slug, company: group.company ?? group.label })),
+  );
+  assert.equal(assigned.length, 12);
+  assert.equal(new Set(assigned.map(({ slug }) => slug)).size, 12);
+  assert.deepEqual(
+    data.projectAttributions.map(({ company, label, projectSlugs }) => [
+      company ?? label,
+      projectSlugs.length,
+    ]),
+    [
+      ['seo9ine', 6],
+      ['MS Skills', 4],
+      ['Personal & Academic', 2],
+    ],
+  );
+  for (const { slug, company } of assigned)
+    assert.equal(
+      data.projects.find((project) => project.slug === slug).company,
+      company === 'Personal & Academic' ? null : company,
+    );
+});
 test('Research and missing project evidence stay explicitly qualified', () => {
   assert.match(data.projects[1].status, /Phase-I/);
   assert.match(data.projects[1].outcome, /not the completed/);
   assert.ok(data.projects[1].stack.every((s) => /proposed|planned/.test(s)));
-  assert.equal(data.projects[4].company, null);
+  assert.equal(data.projects[4].company, 'seo9ine');
   assert.equal(data.projects[4].stack.length, 0);
   assert.match(data.projects[4].status, /awaiting original documentation/);
 });
@@ -127,7 +151,6 @@ test('V3 category memberships and new-project provenance match the owner brief',
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
   );
   for (const project of data.projects.slice(6)) {
-    assert.equal(project.company, null);
     assert.deepEqual(project.stack, []);
     assert.equal(project.assets.kind, 'concept');
     assert.ok(project.verifiedScope.length && project.missing.length);
@@ -150,8 +173,9 @@ test('Owner-confirmed contributions preserve the separate CRM and CV annotation 
     lead.description,
     /Designed and developed the complete CRM platform, including warehouse management/,
   );
-  assert.equal(lead.company, null);
-  assert.equal(data.projects.find((p) => p.slug === 'crm-platform').company, 'amasQIS.ai');
+  assert.equal(lead.company, 'MS Skills');
+  assert.equal(data.projects.find((p) => p.slug === 'crm-platform').company, 'MS Skills');
+  assert.equal(predictive.company, 'MS Skills');
   assert.deepEqual(guide.questions.find((q) => q.id === 'projects-crm').projectRefs, [
     'crm-platform',
     'dbs-agencies',

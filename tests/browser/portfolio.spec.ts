@@ -300,6 +300,53 @@ test('V3 search, cyclic previews and corrected-route redirects work', async ({ p
   }
 });
 
+test('Mobile project category menu matches both themes and supports touch, outside click and keys', async ({
+  page,
+}) => {
+  for (const width of [360, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/#projects');
+    for (const theme of ['dark', 'light'] as const) {
+      const currentTheme = await page.locator('html').getAttribute('data-theme');
+      if (currentTheme !== theme) {
+        await page.getByRole('button', { name: `Switch to ${theme} theme` }).click();
+        await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      }
+      const picker = page.locator('.category-picker');
+      const trigger = picker.locator('.project-picker-trigger');
+      await expect(trigger).toHaveText('All work');
+      await trigger.click();
+      const menu = page.getByRole('listbox', { name: 'Project category' });
+      await expect(menu).toBeVisible();
+      const colors = await menu.evaluate((node) => {
+        const sample = document.createElement('span');
+        sample.style.color = getComputedStyle(document.documentElement)
+          .getPropertyValue('--surface')
+          .trim();
+        document.body.append(sample);
+        const themeSurface = getComputedStyle(sample).color;
+        sample.remove();
+        return [getComputedStyle(node).backgroundColor, themeSurface];
+      });
+      expect(colors[0]).toBe(colors[1]);
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeHidden();
+      await trigger.focus();
+      await page.keyboard.press('ArrowDown');
+      await expect(menu.getByRole('option', { name: /All/ })).toBeFocused();
+      await menu.getByRole('option', { name: /Academic/ }).click();
+      await expect(page.locator('.project-index-item')).toHaveCount(2);
+      await expect(picker.getByRole('button', { name: 'Academic' })).toBeVisible();
+      await picker.getByRole('button', { name: 'Academic' }).click();
+      await menu.getByRole('option', { name: /All/ }).click();
+      await expect(page.locator('.project-index-item')).toHaveCount(12);
+      await picker.getByRole('button', { name: 'All work' }).click();
+      await page.locator('.hero-copy').click();
+      await expect(menu).toBeHidden();
+    }
+  }
+});
+
 test('Every new NOVA project card opens its case study', async ({ page }) => {
   for (const slug of slugs.slice(6)) {
     await page.goto('/');

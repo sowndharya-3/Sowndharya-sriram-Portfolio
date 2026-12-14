@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.use({ reducedMotion: 'no-preference' });
 
-test('First visit assembles the actual header mark, releases the hero and plays only once', async ({
+test('First visit and refresh replay the actual logo intro without replaying on SPA navigation', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -34,11 +34,13 @@ test('First visit assembles the actual header mark, releases the hero and plays 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(intro).toBeHidden();
   await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(intro).toBeVisible();
+  await expect(intro).toBeHidden({ timeout: 2500 });
+  await page.locator('.project-index-item').filter({ hasText: 'GenEdit UI' }).click();
+  await page.locator('#selected-project-preview .project-image-link').click();
+  await expect(page).toHaveURL(/\/projects\/genedit-ui\//);
   await expect(intro).toBeHidden();
-  await page.goto('/projects/sol-ai/');
-  await expect(intro).toBeHidden();
-  await page.locator('.site-header .brand').click();
-  await expect(page).toHaveURL(/\/#home$/);
+  await page.goBack();
   await expect(intro).toBeHidden();
   expect(errors).toEqual([]);
 });

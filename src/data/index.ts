@@ -3,6 +3,7 @@ export const {
   person,
   projects,
   experience,
+  projectAttributions,
   skillGroups,
   education,
   certifications,

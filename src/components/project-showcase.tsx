@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Search } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -22,6 +22,109 @@ const categories = projectFilters.map((name) => ({
   label: shortNames[name] ?? name,
   count: projects.filter((p) => name === 'All' || p.filters.includes(name)).length,
 }));
+
+function ProjectCategoryPicker({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (category: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const options = useRef<HTMLButtonElement[]>([]);
+  const selectedIndex = categories.findIndex(({ name }) => name === value);
+
+  useEffect(() => {
+    if (!open) return;
+    const dismissOutside = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', dismissOutside);
+    return () => document.removeEventListener('pointerdown', dismissOutside);
+  }, [open]);
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false);
+      trigger.current?.focus();
+      return;
+    }
+    if (event.target === trigger.current && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
+      event.preventDefault();
+      setOpen(true);
+      requestAnimationFrame(() => options.current[selectedIndex]?.focus());
+      return;
+    }
+    if (open && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+      event.preventDefault();
+      const current = options.current.indexOf(document.activeElement as HTMLButtonElement);
+      const next =
+        event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? categories.length - 1
+            : (current + (event.key === 'ArrowDown' ? 1 : -1) + categories.length) %
+              categories.length;
+      options.current[next]?.focus();
+    }
+  }
+
+  return (
+    <div className="project-picker category-picker" ref={root} onKeyDown={handleKeyDown}>
+      <button
+        ref={trigger}
+        className="project-picker-trigger"
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls="project-category-options"
+        onClick={() => setOpen((current) => !current)}
+      >
+        <span>{shortNames[value] ?? value}</span>
+        <ChevronDown size={16} aria-hidden="true" />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="project-category-menu"
+            id="project-category-options"
+            role="listbox"
+            aria-label="Project category"
+            initial={{ opacity: 0, y: -5, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -4, scale: 0.98 }}
+            transition={{ duration: 0.16 }}
+          >
+            {categories.map(({ name, count }, index) => (
+              <button
+                key={name}
+                ref={(element) => {
+                  if (element) options.current[index] = element;
+                }}
+                className="project-category-option"
+                type="button"
+                role="option"
+                aria-selected={value === name}
+                tabIndex={value === name ? 0 : -1}
+                onClick={() => {
+                  onChange(name);
+                  setOpen(false);
+                  trigger.current?.focus();
+                }}
+              >
+                <span>{name}</span>
+                <small>{count}</small>
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export function ProjectShowcase() {
   const [filter, setFilter] = useState('All');
@@ -70,21 +173,7 @@ export function ProjectShowcase() {
             </motion.button>
           ))}
         </div>
-        <label className="project-picker category-picker">
-          <span>{shortNames[filter] ?? filter}</span>
-          <ChevronDown size={16} aria-hidden="true" />
-          <select
-            aria-label="Filter projects"
-            value={filter}
-            onChange={(event) => setFilter(event.target.value)}
-          >
-            {categories.map(({ name, count }) => (
-              <option key={name} value={name}>
-                {name} ({count})
-              </option>
-            ))}
-          </select>
-        </label>
+        <ProjectCategoryPicker value={filter} onChange={setFilter} />
         <label className="project-search">
           <Search size={16} aria-hidden="true" />
           <span className="sr-only">Search projects</span>
