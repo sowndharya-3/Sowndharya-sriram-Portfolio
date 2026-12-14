@@ -32,7 +32,10 @@ test('NOVA answers, followups, categories and project previews resolve to known 
     );
   }
   assert.deepEqual(guide.questions.find((q) => q.id === 'projects-all').projectRefs, expected);
-  assert.match(guide.questions.find((q) => q.id === 'contact-resume').shortAnswer, /review/);
+  assert.match(
+    guide.questions.find((q) => q.id === 'contact-resume').shortAnswer,
+    /Resume in the header/,
+  );
   assert.match(data.projects[5].outcome, /not confirmed/);
   assert.equal(data.projects[5].stack.length, 0);
   for (const item of data.education) assert.ok(expected.includes(item.projectSlug));
@@ -80,28 +83,28 @@ test('No invented project links', () => {
     assert.equal(p.repositoryUrl, null);
   }
 });
-test('Production export includes all twelve case studies and metadata', async () => {
-  const routes = await readdir('out/projects');
+test('Production build includes all twelve case studies, metadata and notification routes', async () => {
+  const routes = await readdir('.next/server/app/projects');
   for (const slug of expected) {
-    assert.ok(routes.includes(slug));
-    const html = await readFile(`out/projects/${slug}/index.html`, 'utf8');
+    assert.ok(routes.includes(`${slug}.html`));
+    const html = await readFile(`.next/server/app/projects/${slug}.html`, 'utf8');
     assert.match(html, /<title>[^<]+Case Study/);
     assert.match(html, /application\/ld\+json/);
     assert.match(html, /not production screenshots/);
   }
-  const home = await readFile('out/index.html', 'utf8');
+  const home = await readFile('.next/server/app/index.html', 'utf8');
   assert.match(home, /Sowndharya/);
   assert.match(home, /application\/ld\+json/);
+  const handlers = JSON.parse(await readFile('.next/server/app-paths-manifest.json', 'utf8'));
+  assert.ok(handlers['/api/resume-request/route']);
+  assert.ok(handlers['/api/contact/route']);
   // The restored portrait retains full native detail instead of a smaller,
   // aggressively compressed source; keep a bounded delivery budget.
   assert.ok((await stat('public/images/sowndharya-hero.webp')).size < 350_000);
 });
-test('Every case study has the portable navigation payload requested by the browser', async () => {
+test('Every case study has a server-rendered navigation payload', async () => {
   for (const slug of expected) {
-    const payload = await readFile(
-      `out/projects/${slug}/__next.projects.$d$slug.__PAGE__.txt`,
-      'utf8',
-    );
+    const payload = await readFile(`.next/server/app/projects/${slug}.rsc`, 'utf8');
     assert.ok(payload.length > 100);
     assert.match(payload, /Case Study/);
   }
@@ -163,7 +166,7 @@ test('Owner-confirmed contributions preserve the separate CRM and CV annotation 
 test('Nexlaun spelling is canonical and the previous address is only a redirect', async () => {
   assert.equal(/nexlon/i.test(JSON.stringify(data) + JSON.stringify(guide)), false);
   assert.equal(data.projects.filter((p) => p.slug === 'nexlaun-ai').length, 1);
-  const redirect = await readFile('out/projects/nexlon-ai/index.html', 'utf8');
+  const redirect = await readFile('.next/server/app/projects/nexlon-ai.html', 'utf8');
   assert.match(redirect, /http-equiv="refresh"/);
   assert.match(redirect, /0;url=\/projects\/nexlaun-ai\//);
   assert.match(redirect, /noindex/);

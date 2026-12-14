@@ -50,7 +50,7 @@ story = []
 person = data['person']
 story += [p(person['name'].upper(),'NameCustom'), p(person['title'],'SubtitleCustom')]
 story.append(p(person['location']+'  |  '+person['email'],'SmallCustom'))
-story.append(Paragraph('<link href="'+person['linkedin']+'" color="#2860B6">LinkedIn: sowndharya-sriram-52b405320</link>  |  <link href="'+person['github']+'" color="#2860B6">GitHub: sowndharya-3</link>',styles['SmallCustom']))
+story.append(Paragraph('<link href="'+person['linkedin']+'" color="#2860B6">LinkedIn: sowndharya-sriram</link>  |  <link href="'+person['github']+'" color="#2860B6">GitHub: sowndharya-3</link>',styles['SmallCustom']))
 story += [section('Professional summary'),p(person['introduction'])]
 story.append(p('I work across requirements, UI/UX, frontend and backend development, integration, testing and deployment coordination, with Generative AI supporting a human-reviewed development process.'))
 story.append(section('Professional experience'))

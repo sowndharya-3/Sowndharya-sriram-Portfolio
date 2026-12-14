@@ -1,19 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/projects/nexlon-ai",
-      "destination": "/projects/nexlaun-ai/",
-      "permanent": true
-    },
-    {
-      "source": "/projects/aiosol",
-      "destination": "/projects/sol-ai/",
-      "permanent": true
-    },
-    {
-      "source": "/projects/neugen-biosciences",
-      "destination": "/projects/new-gen-bio-science/",
-      "permanent": true
-    }
-  ]
+  "framework": "nextjs",
+  "buildCommand": "npm run build"
 }

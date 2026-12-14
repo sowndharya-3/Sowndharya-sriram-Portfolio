@@ -1,5 +1,7 @@
 # Portfolio V3 implementation
 
+**Current application:** The later frontend/backend update replaces static export with a Next.js server and two SMTP notification endpoints. The header's single Resume control opens a request form, and the contact form submits to the backend. LinkedIn is now `https://www.linkedin.com/in/sowndharya-sriram/`. The deployment ZIP contains full application source; it requires a build and server runtime. See [BACKEND-SETUP.md](BACKEND-SETUP.md) and the current results in [VALIDATION.md](VALIDATION.md). The static-host details below describe the earlier V3 delivery; redirects now live in `next.config.ts`.
+
 Implemented in the existing portfolio on 10 December 2026. The later chat instruction changes the proposed YSS identity to **SS**, with a role signature: **Design · Develop · Lead**.
 
 ## Project collection and navigation

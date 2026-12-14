@@ -1,4 +1,6 @@
 import { existsSync } from 'node:fs';
+import nextEnv from '@next/env';
+nextEnv.loadEnvConfig(process.cwd());
 if (
   process.env.NEXT_PUBLIC_RESUME_APPROVED === 'true' &&
   !existsSync('public/resume/sowndharya-resume.pdf')

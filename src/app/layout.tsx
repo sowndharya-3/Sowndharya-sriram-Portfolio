@@ -9,6 +9,7 @@ import './globals.css';
 import './v2.css';
 import './v3.css';
 import './operations.css';
+import './forms.css';
 import { Navbar, Footer } from '@/components/chrome';
 import { NovaLauncher } from '@/components/nova-launcher';
 import { MotionPreferences } from '@/components/motion-preferences';

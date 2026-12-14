@@ -44,4 +44,4 @@ Every project preview is a clearly labelled conceptual interface, built specific
 - Review of the corrected resume and replacement of its marked draft with an approved final PDF before public downloading is enabled.
 - The deployment domain and approval to publish publicly. No public deployment has been performed.
 
-Contact email and social links use the values explicitly supplied in the brief. The phone number from the source resume is omitted. The 1.5+ years wording is retained exactly as requested instead of recalculating or inflating the claim.
+Contact email and social links use the values explicitly supplied in the brief and later chat corrections. The owner supplied `https://www.linkedin.com/in/sowndharya-sriram/` on 11 December 2026; it replaces the older LinkedIn address in the portfolio and private resume draft. The phone number from the source resume is omitted. The 1.5+ years wording is retained exactly as requested instead of recalculating or inflating the claim.

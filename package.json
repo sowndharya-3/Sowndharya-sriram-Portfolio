@@ -2,19 +2,26 @@
   "name": "sowndharya-portfolio",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "node node_modules/next/dist/bin/next dev --hostname 127.0.0.1",
-    "build": "node scripts/check-release.mjs && node scripts/prepare-build.mjs && node node_modules/next/dist/bin/next build && node scripts/finalize-export.mjs",
+    "build": "node scripts/check-release.mjs && node scripts/prepare-build.mjs && node node_modules/next/dist/bin/next build",
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
-    "preview": "node scripts/preview.mjs",
-    "test": "node --experimental-strip-types --test tests/content.test.mjs",
+    "preview": "node node_modules/next/dist/bin/next start --hostname 127.0.0.1",
+    "test": "node --experimental-strip-types --test tests/content.test.mjs tests/notifications.test.mjs",
     "test:browser": "node node_modules/@playwright/test/cli.js test",
-    "format": "node node_modules/prettier/bin/prettier.cjs --write src scripts tests *.ts *.mjs *.json"
+    "format": "node node_modules/prettier/bin/prettier.cjs --write src scripts tests *.ts *.mjs *.json",
+    "start": "node node_modules/next/dist/bin/next start --hostname 0.0.0.0",
+    "check:email": "node --experimental-strip-types scripts/check-email.mjs",
+    "package:deployment": "python scripts/package-deployment.py"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",
     "motion": "15.0.2",
     "next": "16.5.1",
+    "nodemailer": "^10.6.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -27,6 +34,7 @@
     "@playwright/test": "^1.58.2",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^22.19.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "prettier": "3.10.2",

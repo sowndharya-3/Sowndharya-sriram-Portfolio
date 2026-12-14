@@ -1,6 +1,16 @@
 import { defineConfig } from '@playwright/test';
+import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+// Synced directories can lock a trace while Chromium is closing. Keep the
+// traces in a dedicated per-workspace temp folder and the report in the repo.
+const synced =
+  process.platform === 'win32' && /[\\/]OneDrive(?:[ -][^\\/]*)?[\\/]/i.test(process.cwd());
+const workspaceId = createHash('sha256').update(process.cwd()).digest('hex').slice(0, 12);
 export default defineConfig({
   testDir: './tests/browser',
+  outputDir: synced ? path.join(tmpdir(), 'sowndharya-playwright', workspaceId) : 'test-results',
   fullyParallel: false,
   workers: 1,
   timeout: 45000,

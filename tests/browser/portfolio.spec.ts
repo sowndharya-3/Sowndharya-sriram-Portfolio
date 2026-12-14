@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import guide from '../../src/data/guide.json';
+import { person } from '../../src/data/content.json';
 import AxeBuilder from '@axe-core/playwright';
 const slugs = [
   'matrimonial',
@@ -15,6 +16,18 @@ const slugs = [
   'predictive-maintenance',
   'lead-management-platform',
 ];
+test('The deployed home page and profile metadata use the current LinkedIn address', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const links = page.locator('a[href*="linkedin.com/"]');
+  await expect(links.first()).toHaveAttribute('href', person.linkedin);
+  for (const link of await links.all()) await expect(link).toHaveAttribute('href', person.linkedin);
+  const schema = JSON.parse(
+    await page.locator('script[type="application/ld+json"]').first().innerText(),
+  );
+  expect(schema.sameAs).toContain(person.linkedin);
+});
 test('Touch visitors get stable skills, no cursor follower and working NOVA navigation', async ({
   browser,
 }) => {
@@ -374,7 +387,7 @@ test('AI Lab exposes working concept variations with honest labels', async ({ pa
   await page.getByRole('button', { name: 'My AI workflow', exact: true }).click();
   await expect(page.locator('.ai-workflow-stages>div')).toHaveCount(7);
 });
-test('One header resume control preserves review state and the guide refuses unknown claims', async ({
+test('One header resume control offers a request form and the guide refuses unknown claims', async ({
   page,
 }) => {
   await page.goto('/');
@@ -382,10 +395,9 @@ test('One header resume control preserves review state and the guide refuses unk
   await expect(page.getByRole('button', { name: 'Resume', exact: true })).toHaveCount(1);
   await page.getByRole('button', { name: 'Resume', exact: true }).click();
   await expect(page.locator('.resume-dialog[open]')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Request my resume' })).toHaveAttribute(
-    'href',
-    /^mailto:/,
-  );
+  await expect(
+    page.locator('.resume-dialog').getByRole('link', { name: 'Email me directly' }),
+  ).toHaveAttribute('href', /^mailto:/);
   await page.keyboard.press('Escape');
   await expect(page.locator('.resume-dialog[open]')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Resume', exact: true })).toBeFocused();
@@ -401,28 +413,37 @@ test('One header resume control preserves review state and the guide refuses unk
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Open NOVA portfolio guide' })).toBeFocused();
 });
-test('Contact validates required inputs and prepares an honest email draft', async ({ page }) => {
+test('Contact validates inputs and submits a message to the backend', async ({ page }) => {
+  let submitted: Record<string, string> | undefined;
+  await page.route('**/api/contact/', async (route) => {
+    submitted = route.request().postDataJSON();
+    await route.fulfill({
+      status: 202,
+      contentType: 'application/json',
+      body: JSON.stringify({ ok: true }),
+    });
+  });
   await page.goto('/');
   await page.getByRole('button', { name: 'Send Message', exact: true }).click();
   expect(
-    await page.locator('input[name=name]').evaluate((el: HTMLInputElement) => el.validity.valid),
+    await page
+      .locator('#contact input[name=name]')
+      .evaluate((el: HTMLInputElement) => el.validity.valid),
   ).toBe(false);
-  await page.locator('input[name=name]').fill('Portfolio QA');
-  await page.locator('input[name=email]').fill('qa@example.com');
-  await page.locator('input[name=company]').fill('Example & Co');
-  await page.locator('input[name=subject]').fill('A project & an idea');
+  await page.locator('#contact input[name=name]').fill('Portfolio QA');
+  await page.locator('#contact input[name=email]').fill('qa@example.com');
+  await page.locator('#contact input[name=company]').fill('Example & Co');
+  await page.locator('#contact input[name=subject]').fill('A project & an idea');
   await page
-    .locator('textarea[name=message]')
-    .fill('Testing the local contact draft only. No message will be sent.');
-  // Block external mail application launching while validating the mailto draft.
-  await page.route('mailto:**', (route) => route.abort());
+    .locator('#contact textarea[name=message]')
+    .fill('Testing the mocked contact endpoint. No message will be sent.');
   await page.getByRole('button', { name: 'Send Message', exact: true }).click();
-  await expect(page.locator('.form-status')).toContainText('Nothing has been sent');
-  const href = await page
-    .getByRole('link', { name: 'Open the email draft again' })
-    .getAttribute('href');
-  expect(href).toContain('subject=A%20project%20%26%20an%20idea');
-  expect(href).toContain('Example%20%26%20Co');
+  await expect(page.locator('#contact .form-status')).toContainText(
+    'Your message has been submitted',
+  );
+  expect(submitted?.subject).toBe('A project & an idea');
+  expect(submitted?.company).toBe('Example & Co');
+  await expect(page.locator('#contact input[name=name]')).toHaveValue('');
 });
 for (const width of [360, 390, 768, 1024, 1440, 1920])
   test(`No horizontal overflow at ${width}px on home and all case studies`, async ({ page }) => {

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'motion/react';
@@ -16,6 +16,7 @@ import {
   workflow,
   publicPhone,
 } from '@/data';
+import { usePortfolioRequest } from './use-portfolio-request';
 import { SocialLinks } from './chrome';
 import { Reveal, Count } from './motion';
 
@@ -556,50 +557,25 @@ export function EducationSection() {
 }
 
 export function ContactSection() {
-  const [status, setStatus] = useState(''),
-    [copied, setCopied] = useState(false),
-    [draft, setDraft] = useState(''),
-    [busy, setBusy] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current);
-    },
-    [],
-  );
+  const {
+    state,
+    message: status,
+    busy,
+    submit,
+    draft,
+    updateDraft,
+  } = usePortfolioRequest('contact');
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState('');
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(person.email);
       setCopied(true);
+      setCopyError('');
     } catch {
-      setStatus('Copy is unavailable in this browser. You can select the email address above.');
+      setCopied(false);
+      setCopyError('Copy is unavailable in this browser. You can select the email address above.');
     }
-  }
-  function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (busy) return;
-    const data = new FormData(e.currentTarget);
-    const name = String(data.get('name') || '').trim(),
-      email = String(data.get('email') || '').trim(),
-      subject = String(data.get('subject') || '').trim(),
-      message = String(data.get('message') || '').trim(),
-      company = String(data.get('company') || '').trim();
-    if (!name || !email || !subject || !message) {
-      setStatus('Please complete your name, email, subject and message.');
-      return;
-    }
-    const body = `Hello Sowndharya,\n\n${message}\n\n${name}\n${email}${company ? '\n' + company : ''}`;
-    const href = `mailto:${person.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setDraft(href);
-    setBusy(true);
-    setStatus('Preparing your email draft…');
-    timer.current = setTimeout(() => {
-      setBusy(false);
-      window.location.href = href;
-      setStatus(
-        'Your email draft is ready. Send it from your email app to complete your message. Nothing has been sent by this website.',
-      );
-    }, 300);
   }
   return (
     <section id="contact" className="contact-section light-section section-space">
@@ -628,6 +604,7 @@ export function ContactSection() {
                 {copied ? <Check size={17} /> : <Copy size={17} />}
               </button>
             </div>
+            {copyError && <p role="status">{copyError}</p>}
             <p className="location">
               <MapPin size={16} />
               {person.location}
@@ -639,7 +616,17 @@ export function ContactSection() {
               </a>
             )}
           </div>
-          <form className="contact-form" onSubmit={submit}>
+          <form
+            className="contact-form"
+            method="post"
+            action="/api/contact/"
+            onInput={(event) => updateDraft(event.currentTarget)}
+            aria-busy={busy}
+            onSubmit={(event) => {
+              event.preventDefault();
+              void submit(event.currentTarget);
+            }}
+          >
             <div className="form-two">
               <label>
                 Your name
@@ -694,24 +681,28 @@ export function ContactSection() {
                 placeholder="Tell me a little about it."
               />
             </label>
+            <div className="form-honeypot" aria-hidden="true">
+              <label>
+                Website
+                <input name="website" tabIndex={-1} autoComplete="off" maxLength={200} />
+              </label>
+            </div>
             <div className="form-submit">
               <button className="button button-dark" type="submit" disabled={busy}>
-                {busy ? 'Preparing draft…' : 'Send Message'}
+                {busy ? 'Sending message…' : 'Send Message'}
               </button>
               <p>
-                Opens your email app.
+                Your details are emailed to me
                 <br />
-                You review and send the message.
+                so I can respond.
               </p>
             </div>
-            <p className="form-status" aria-live="polite">
+            <p className="form-status" role={state === 'error' ? 'alert' : 'status'}>
               {status}
             </p>
-            {draft && (
-              <a className="text-link" href={draft}>
-                Open the email draft again
-              </a>
-            )}
+            <a className="text-link" href={draft || `mailto:${person.email}`}>
+              {draft ? 'Open your message in your email app to send it' : 'Email me directly'}
+            </a>
           </form>
         </div>
       </div>

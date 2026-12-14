@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Download, Github, Linkedin, Mail, Menu, Moon, Sun, X } from 'lucide-react';
+import { Github, Linkedin, Mail, Menu, Moon, Sun, X } from 'lucide-react';
 import { person } from '@/data';
 import { motion } from 'motion/react';
+import { ResumeRequest } from './resume-request';
 import { BrandMark } from './brand-mark';
 import brand from '@/data/brand.json';
 import { MotionToggle, useMotionPreference } from './motion-preferences';
@@ -19,64 +20,6 @@ const links = [
   ['ai-lab', 'AI Lab'],
   ['contact', 'Contact'],
 ];
-
-function ResumeButton({
-  className = '',
-  compact = false,
-}: {
-  className?: string;
-  compact?: boolean;
-}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const approved = process.env.NEXT_PUBLIC_RESUME_APPROVED === 'true';
-  if (approved)
-    return (
-      <a className={`button ${className}`} href="/resume/sowndharya-resume.pdf" download>
-        <Download size={16} />
-        {compact ? 'Resume' : 'Download Resume'}
-      </a>
-    );
-  return (
-    <>
-      <button className={`button ${className}`} onClick={() => dialog.current?.showModal()}>
-        <Download size={16} />
-        {compact ? 'Resume' : 'Download Resume'}
-      </button>
-      <dialog
-        ref={dialog}
-        className="resume-dialog"
-        aria-label="Resume information"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) dialog.current?.close();
-        }}
-      >
-        <button
-          className="icon-button dialog-close"
-          aria-label="Close resume information"
-          onClick={() => dialog.current?.close()}
-        >
-          <X />
-        </button>
-        <span className="eyebrow">Resume</span>
-        <h2>
-          A considered
-          <br />
-          <em>introduction.</em>
-        </h2>
-        <p>
-          My updated resume is being reviewed. You can explore my experience here, or request a copy
-          by email.
-        </p>
-        <a
-          className="button button-primary"
-          href={`mailto:${person.email}?subject=Resume%20request`}
-        >
-          Request my resume <Mail size={16} />
-        </a>
-      </dialog>
-    </>
-  );
-}
 
 export function SocialLinks({ labels = false }: { labels?: boolean }) {
   return (
@@ -243,7 +186,7 @@ export function Navbar() {
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <ResumeButton compact className="nav-resume" />
+          <ResumeRequest />
           <button
             ref={menuButton}
             className="icon-button menu-toggle"

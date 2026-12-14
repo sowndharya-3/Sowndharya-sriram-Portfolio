@@ -1,6 +1,21 @@
-﻿# Validation record — V2
+# Portfolio validation
 
-Current validation is recorded in [V3-IMPLEMENTATION.md](V3-IMPLEMENTATION.md). The V2 results below are historical. V3 and the subsequent owner additions expand the collection to twelve projects, using the corrected Nexlaun AI name and custom SS identity.
+## Current application · 14 December 2026
+
+The production Next.js build and TypeScript checks passed. The build includes twelve case studies and the two server routes for résumé requests and contact messages. The production dependency audit found no known vulnerabilities.
+
+- All 26 content and server tests passed. They cover project data, generated routes, request validation, recipient restrictions, duplicate submissions, rate limits, missing settings and mail delivery failures.
+- All 29 Chromium tests passed. The browser confirmed the updated LinkedIn address in the links and Person metadata. Coverage includes both forms, prefilled email fallback, focus handling, NOVA, mobile navigation, accessibility checks in both themes and six viewport widths across all thirteen pages.
+- A separate local integration check ran the production server against a temporary TLS mail server on loopback. The résumé and contact endpoints each received an original request and an identical retry. The test server accepted two messages in total. Each had the expected subject, body, recipient, request reference and Reply-To address. No external mail was sent.
+- With Gmail credentials absent, the local configuration check reported the missing settings. The actual résumé endpoint returned 503 for a valid request, preserved the visitor's input and provided an email alternative. The private three-page résumé draft was rendered and its updated LinkedIn hyperlink was verified.
+
+The Windows OneDrive build now clears persisted page responses so the preview serves the latest build. Playwright stores temporary traces outside the synced folder to prevent a file lock that previously interrupted test cleanup.
+
+The local mail check cannot verify a Google account or Gmail inbox delivery. See [the activation guide](BACKEND-SETUP.md) for the remaining Gmail and Vercel steps. The earlier static build results below are historical.
+
+## V2 record
+
+The [V3 implementation record](V3-IMPLEMENTATION.md) describes the expansion to twelve projects, the corrected Nexlaun AI name and the custom SS identity.
 
 Validated locally on Windows on 10 December 2026 against the production static export.
 
