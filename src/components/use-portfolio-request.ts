@@ -61,11 +61,11 @@ export function usePortfolioRequest(kind: 'resume' | 'contact') {
         signal: controller.signal,
       });
       const result = await response.json().catch(() => null);
-      if (!response.ok || result?.ok !== true) {
+      if (response.status !== 202 || result?.ok !== true) {
         setState('error');
         if (!response.ok && response.status >= 500) setDraft(emailDraft(kind, form));
         setMessage(
-          typeof result?.message === 'string'
+          !response.ok && result?.ok === false && typeof result.message === 'string'
             ? result.message
             : 'Unable to submit right now. Please try again or use the email link.',
         );

@@ -1,0 +1,245 @@
+.portfolio-intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-intro][data-motion='full'] .portfolio-intro {
+    display: block;
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    isolation: isolate;
+    overflow: hidden;
+    z-index: 2000;
+    animation: intro-lifetime 1800ms steps(1, end) both;
+  }
+  html[data-intro='play'][data-motion='full'] :is(.hero h1, .hero-portrait) {
+    animation-play-state: paused;
+  }
+  html[data-intro][data-motion='full'] .site-header .brand-mark {
+    animation: intro-arrival 90ms 1710ms both;
+  }
+}
+
+.intro-stage,
+.intro-origin,
+.intro-light {
+  position: absolute;
+  inset: 0;
+}
+.intro-stage {
+  background: #080e1e;
+  animation: intro-depart 500ms 1300ms cubic-bezier(0.45, 0, 0.35, 1) both;
+}
+.intro-light {
+  background:
+    radial-gradient(ellipse 22vmin 16vmin at 50% 52%, #347aff38, transparent),
+    radial-gradient(ellipse 50vmin 46vmin at 50% 50%, #1739759e, transparent),
+    radial-gradient(ellipse 72% 80% at 50% 39%, #122447, transparent);
+  animation: intro-lighting 360ms ease-out both;
+}
+.intro-orbits {
+  width: min(77vmin, 620px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  animation: intro-guides 1300ms ease-out both;
+}
+.intro-arc {
+  transform-origin: 300px 300px;
+  animation: intro-orbit 1550ms cubic-bezier(0.24, 0.68, 0.22, 1) both;
+}
+.intro-star {
+  filter: drop-shadow(0 0 5px #75b2ff) drop-shadow(0 0 12px #397bff);
+}
+.intro-origin {
+  display: grid;
+  place-items: center;
+}
+.intro-flight {
+  width: clamp(94px, 24vmin, 182px);
+  aspect-ratio: 96 / 88;
+  animation: intro-land 500ms 1300ms cubic-bezier(0.62, 0, 0.19, 1) both;
+}
+.intro-emblem {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: intro-settle 980ms 280ms both;
+}
+.intro-emblem .brand-mark {
+  width: 100%;
+  height: 100%;
+  color: #f4f8ff;
+  --accent-soft: #8ebaff;
+  filter: drop-shadow(0 5px 2px #08142c55) drop-shadow(0 0 9px #428bff66);
+}
+.intro-emblem .brand-mark .brand-accent {
+  color: #639eff;
+  animation-delay: 370ms;
+}
+.intro-emblem .brand-stroke {
+  stroke-dasharray: 1;
+  animation: intro-ink 450ms 300ms cubic-bezier(0.4, 0, 0.22, 1) both;
+}
+.intro-emblem .brand-frame {
+  animation: intro-arrival 400ms 250ms backwards;
+}
+.intro-emblem .brand-light {
+  fill: #cfe6ff;
+  animation: intro-glint 550ms 730ms both;
+}
+.intro-emblem::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 42%, #b4dfff4f 50%, transparent 58%);
+  mask-image: radial-gradient(ellipse closest-side, black, transparent);
+  mix-blend-mode: screen;
+  animation: intro-sweep 460ms 800ms both;
+}
+.intro-skip {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(14px, 3vw, 40px));
+  right: calc(env(safe-area-inset-right, 0px) + clamp(14px, 3vw, 40px));
+  padding-inline: 14px;
+  min-height: 44px;
+  color: #b5c8e6;
+  font:
+    500 14px 'Space Grotesk',
+    sans-serif;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  animation: intro-depart 180ms 1300ms both;
+}
+.intro-skip span {
+  margin-left: 6px;
+  color: #8ebaff;
+}
+@keyframes intro-lifetime {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes intro-lighting {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes intro-guides {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  28% {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes intro-orbit {
+  from {
+    transform: rotate(-42deg);
+  }
+  to {
+    transform: rotate(-14deg);
+  }
+}
+@keyframes intro-arrival {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-ink {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-settle {
+  from {
+    transform: perspective(650px) rotateY(-18deg) rotateX(10deg) scale(0.83);
+  }
+  60% {
+    transform: perspective(650px) rotateY(3deg) rotateX(-2deg) scale(1.035);
+  }
+  to {
+    transform: perspective(650px) rotateY(0) rotateX(0) scale(1);
+  }
+}
+@keyframes intro-glint {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes intro-sweep {
+  from {
+    opacity: 0;
+    transform: translateX(-48%);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(48%);
+  }
+}
+@keyframes intro-depart {
+  to {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+}
+@keyframes intro-land {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  88% {
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(var(--land-x, 0px), var(--land-y, 0px), 0) scale(var(--land-scale, 0.6));
+    opacity: 0;
+  }
+}
+@media (max-width: 640px), (max-height: 480px) {
+  .intro-orbits {
+    width: 96vmin;
+  }
+  .intro-emblem {
+    animation-name: intro-mobile-settle;
+  }
+  .intro-emblem .brand-mark {
+    filter: drop-shadow(0 0 6px #428bff55);
+  }
+}
+@keyframes intro-mobile-settle {
+  from {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1);
+  }
+}

@@ -23,6 +23,7 @@ type Envelope = {
   replyTo: string;
   subject: string;
   text: string;
+  html?: string;
   messageId: string;
 };
 type Dependencies = {
@@ -36,6 +37,18 @@ const emailPattern =
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
 const unavailable = 'Requests are temporarily unavailable. Please use the email link below.';
+
+function validEmail(address: string) {
+  if (address.length > 180 || !emailPattern.test(address)) return false;
+  const [local, domain] = address.split('@');
+  return (
+    local.length <= 64 &&
+    !local.startsWith('.') &&
+    !local.endsWith('.') &&
+    !local.includes('..') &&
+    domain.split('.').every((part) => part.length <= 63)
+  );
+}
 
 export function isSameOrigin(request: Request): boolean {
   if (request.headers.get('sec-fetch-site') === 'cross-site') return false;
@@ -58,10 +71,10 @@ export function isSameOrigin(request: Request): boolean {
 }
 
 export function mailConfiguration(env: NodeJS.ProcessEnv = process.env): MailConfig | null {
-  const host = env.SMTP_HOST?.trim() || 'smtp.gmail.com';
+  const host = env.SMTP_HOST?.trim().toLowerCase() || 'smtp.gmail.com';
   const port = Number(env.SMTP_PORT || 465);
   const user = env.SMTP_USER?.trim() || '';
-  const from = env.SMTP_FROM?.trim() || user;
+  const from = host === 'smtp.gmail.com' ? user : env.SMTP_FROM?.trim() || user;
   const to = env.NOTIFICATION_EMAIL?.trim() || 'sowndharyasriram3@gmail.com';
   const password =
     host === 'smtp.gmail.com' ? env.SMTP_PASSWORD?.replace(/\s/g, '') : env.SMTP_PASSWORD;
@@ -69,7 +82,7 @@ export function mailConfiguration(env: NodeJS.ProcessEnv = process.env): MailCon
     !password ||
     ![465, 587].includes(port) ||
     !/^[a-z0-9.-]+$/i.test(host) ||
-    ![user, from, to].every((email) => email.length <= 180 && emailPattern.test(email))
+    ![user, from, to].every(validEmail)
   )
     return null;
   return { host, port, user, password, from, to };
@@ -166,6 +179,8 @@ export function validateSubmission(value: Record<string, unknown>, kind: Request
     if (
       typeof raw !== 'string' ||
       raw.length > max ||
+      /[\u202a-\u202e\u2066-\u2069\ud800-\udfff]/u.test(raw) ||
+      (!multiline && /[\u0085\u2028\u2029]/.test(raw)) ||
       (multiline ? /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/ : /[\x00-\x1f\x7f]/).test(raw)
     ) {
       throw new InputError(`Please check the ${key} field.`);
@@ -177,7 +192,7 @@ export function validateSubmission(value: Record<string, unknown>, kind: Request
   if (field('website', 200)) throw new InputError('Unable to submit this form.');
   const name = field('name', 100, true);
   const email = field('email', 180, true);
-  if (!emailPattern.test(email)) throw new InputError('Please enter a valid email address.');
+  if (!validEmail(email)) throw new InputError('Please enter a valid email address.');
   const company = field('company', 120);
   const subject = kind === 'contact' ? field('subject', 160, true) : 'Resume request';
   const message = field('message', 1800, kind === 'contact', true);
@@ -186,19 +201,82 @@ export function validateSubmission(value: Record<string, unknown>, kind: Request
   return { name, email, company, subject, message };
 }
 
+function escapeHtml(text: string) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Email clients may strip CSS, fonts and images. Keep all essential content inline.
+function enquiryHtml(data: Submission, submitted: string) {
+  const recipient = encodeURIComponent(data.email).replace('%40', '@');
+  const reply = `mailto:${recipient}?subject=${encodeURIComponent('Re: ' + data.subject)}`;
+  const fields = [
+    ['Name', data.name],
+    ['Email', data.email],
+    ['Company', data.company],
+    ['Subject', data.subject],
+  ]
+    .filter(([, value]) => value)
+    .map(
+      ([label, value]) => `
+    <tr><td style="padding:8px 0;border-bottom:1px solid #e1e8f4">
+      <div style="font-size:12px;color:#4c5b73">${label}</div>
+      <div style="overflow-wrap:anywhere;word-break:break-word">${escapeHtml(value)}</div>
+    </td></tr>`,
+    )
+    .join('');
+  return `<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>New Portfolio Enquiry</title>
+</head><body style="margin:0;background:#edf1f8;color:#14213d;font:16px/1.5 Arial,sans-serif">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr><td align="center" style="padding:24px 10px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;table-layout:fixed;text-align:left;background:#ffffff;border-radius:16px">
+        <tr><td style="padding:24px 6%;border-radius:16px 16px 0 0;background:#0a0f1e;color:#f8fafc;border-bottom:3px solid #397bff">
+          <div style="color:#bbd6ff;font-size:14px;letter-spacing:1px">Sowndharya S</div>
+          <h1 style="margin:10px 0 0;font:normal 30px/1.2 Georgia,serif">New Portfolio Enquiry</h1>
+        </td></tr>
+        <tr><td style="padding:18px 6% 28px">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;font-size:16px;line-height:1.5;color:#14213d">${fields}</table>
+          <h2 style="margin:22px 0 8px;font-size:16px">Message</h2>
+          <div style="padding:16px;border-left:3px solid #397bff;background:#f4f7fc;overflow-wrap:anywhere;word-break:break-word">${escapeHtml(data.message).replace(/\r\n?|\n/g, '<br>')}</div>
+          <p style="margin:16px 0 20px;color:#4c5b73;font-size:13px">Submitted ${escapeHtml(submitted)}</p>
+          <a href="${escapeHtml(reply)}" style="display:inline-block;padding:12px 20px;background:#2457ae;border-radius:8px;color:#fff;font-weight:bold;text-decoration:none">Reply to Enquiry</a>
+        </td></tr>
+        <tr><td style="border-top:1px solid #e1e8f4;padding:18px 6%;font-size:13px;color:#4c5b73">Sent from your portfolio contact form. You can also reply directly to this email.</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`;
+}
+
 export function notificationEnvelope(
   config: MailConfig,
   data: Submission,
   kind: RequestKind,
   id: string,
+  timestamp = Date.now(),
 ): Envelope {
+  const submitted =
+    new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    }).format(timestamp) + ' IST';
   return {
     from: { name: 'Sowndharya Portfolio', address: config.from },
     to: config.to,
     replyTo: data.email,
     subject:
-      kind === 'resume' ? `Resume request from ${data.name}` : `Portfolio enquiry: ${data.subject}`,
-    // Plain text avoids interpreting visitor-provided markup or attachments.
+      kind === 'resume'
+        ? `Resume request from ${data.name}`
+        : `New Portfolio Enquiry — ${data.name}`,
+    ...(kind === 'contact' ? { html: enquiryHtml(data, submitted) } : {}),
     text: [
       kind === 'resume' ? 'NEW RESUME REQUEST' : 'NEW PORTFOLIO ENQUIRY',
       '',
@@ -209,6 +287,7 @@ export function notificationEnvelope(
       '',
       data.message || 'No additional message.',
       '',
+      `Submitted: ${submitted}`,
       'Reply to this email to respond to the visitor.',
       `Request reference: ${id}`,
     ].join('\n'),
@@ -294,7 +373,7 @@ export function createRequestHandler(kind: RequestKind, dependencies: Dependenci
       });
     }
     const result = Promise.resolve()
-      .then(() => send(config, notificationEnvelope(config, data, kind, id)))
+      .then(() => send(config, notificationEnvelope(config, data, kind, id, timestamp)))
       .then(() => true)
       .catch(() => {
         report('mail_send_failed');

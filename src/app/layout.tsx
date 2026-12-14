@@ -10,6 +10,8 @@ import './v2.css';
 import './v3.css';
 import './operations.css';
 import './forms.css';
+import './splash.css';
+import { SplashScreen, introScript } from '@/components/splash-screen';
 import { Navbar, Footer } from '@/components/chrome';
 import { NovaLauncher } from '@/components/nova-launcher';
 import { MotionPreferences } from '@/components/motion-preferences';
@@ -58,9 +60,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + ';' + introScript }} />
       </head>
       <body id="top">
+        <SplashScreen />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

@@ -118,6 +118,39 @@ test('Network and rate-limit failures stay recoverable in the contact form', asy
   await expect(form.getByRole('alert')).toContainText('Too many requests');
 });
 
+test('Contact waits for confirmed acceptance and prevents concurrent submissions', async ({
+  page,
+}) => {
+  let complete!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    complete = resolve;
+  });
+  let calls = 0;
+  await page.route('**/api/contact/', async (route) => {
+    calls++;
+    await pending;
+    await route.fulfill({ status: calls === 1 ? 200 : 202, json: { ok: true } });
+  });
+  await page.goto('/#contact');
+  const form = page.locator('#contact form');
+  await form.getByLabel('Your name').fill('Visitor');
+  await form.getByLabel('Email address').fill('visitor@example.com');
+  await form.getByLabel('What’s on your mind?').fill('A new project');
+  await form.getByLabel('Your message').fill('Please let me know about your availability.');
+  const button = form.locator('button[type=submit]');
+  await button.click();
+  await expect(button).toBeDisabled();
+  await expect(form).toHaveAttribute('aria-busy', 'true');
+  await form.evaluate((el: HTMLFormElement) => el.requestSubmit());
+  await expect.poll(() => calls).toBe(1);
+  complete();
+  await expect(form.getByRole('alert')).toContainText('Unable to submit');
+  await expect(button).toBeEnabled();
+  await button.click();
+  await expect(form.getByRole('status')).toContainText('Your message has been submitted');
+  expect(calls).toBe(2);
+});
+
 test('Real API routes reject invalid requests without sending any email', async ({ request }) => {
   for (const path of ['/api/resume-request/', '/api/contact/']) {
     const get = await request.get(path);

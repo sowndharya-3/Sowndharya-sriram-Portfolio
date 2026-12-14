@@ -2,7 +2,7 @@
 
 A locally built portfolio using Next.js 16, React 19, TypeScript, Tailwind CSS 4, Motion and Lucide. The design combines navy sections, ivory editorial layouts, locally hosted fonts and an AI-enhanced portrait with loose hair.
 
-The application now includes a Next.js backend for resume requests and contact notifications. Vercel is the selected host. No public deployment or live email verification has been performed; SMTP credentials still need to be added privately.
+The first visit opens with a 1.8-second animation of the existing SS mark. Both forms use Node.js routes and Gmail SMTP. See the [production activation guide](docs/BACKEND-SETUP.md) for the private Vercel settings and inbox test.
 
 ## Run locally
 
@@ -75,7 +75,9 @@ output/imagegen/                Full-resolution enhanced portrait
 docs/                           Evidence, missing information and asset provenance
 ```
 
-The site self-hosts Instrument Serif, Space Grotesk and JetBrains Mono. There are no analytics or remote font requests. Only theme and motion preferences persist in the browser. Submitted contact details are emailed to the owner and handled by the configured email provider; the application does not create a contact database or log submitted personal details. Process-local protection caches keep hashes, counters and send-result flags temporarily.
+The site self-hosts Instrument Serif, Space Grotesk and JetBrains Mono. There are no analytics or remote font requests. The browser stores theme and motion preferences locally. A session flag (`portfolio-intro-seen`) prevents a repeat intro. Submitted contact details go to the owner through the configured email provider. The application does not create a contact database or log submitted personal details. Process-local protection caches keep hashes, counters and send-result flags temporarily.
+
+The intro shares the header's `BrandMark` paths. Its pre-paint script and CSS work independently of hydration and image loading. Opening a direct case study preserves its URL. Deep anchors, reduced motion and unavailable storage bypass the intro. Visitors can skip with the button, a key, a click or scrolling. A 2.3-second timeout releases the page if animation events fail.
 
 ## Resume review and downloads
 
@@ -101,7 +103,7 @@ The interface runs without credentials. Actual notifications require SMTP settin
 - `SMTP_USER`: the sending account, normally `sowndharyasriram3@gmail.com`.
 - `SMTP_PASSWORD`: a dedicated Google app password, added privately. Never commit it or prefix it with `NEXT_PUBLIC_`.
 - `SMTP_HOST` / `SMTP_PORT`: default to `smtp.gmail.com` / `465`; port `587` requires STARTTLS.
-- `SMTP_FROM`: optional authorized sender address; defaults to `SMTP_USER`.
+- Gmail always sends as `SMTP_USER`. Other providers can optionally set an authorized `SMTP_FROM`.
 - `NOTIFICATION_EMAIL`: recipient; defaults to the owner's existing portfolio email.
 
 - `SITE_URL`: the approved HTTPS origin, without a path. Enables canonical URLs, absolute Open Graph image URLs, all thirteen sitemap entries and indexable robots metadata. Without it, the local build is deliberately `noindex` and its sitemap is empty.
@@ -112,7 +114,7 @@ SMTP settings are server-only and read at request time. Site metadata and public
 
 ## Vercel deployment
 
-Import this GitHub repository into Vercel, select the Next.js preset, install with `npm ci`, and build with `npm run build`. Leave Output Directory automatic: remove any old `out` override. Add the SMTP settings privately and set `SITE_URL` to the final HTTPS origin. The pages stay prerendered while the two API routes run as server functions. See [Next.js server deployment](https://nextjs.org/docs/app/getting-started/deploying).
+Use the existing Vercel project connected to this repository with the Next.js preset, `npm ci` and `npm run build`. Leave Output Directory automatic. Add the SMTP settings privately and retain the approved `SITE_URL`. The pages stay prerendered while the two API routes run as server functions. See [Next.js server deployment](https://nextjs.org/docs/app/getting-started/deploying).
 
 The single archive remains `output/deployment/sowndharya-portfolio-deployment.zip`, but now contains the full application source, lockfile, configuration, documentation and integrity manifest. Extract it to work with the application, then build/deploy through Vercel or a Node server. Uploading it to a static-only host will not run the notification backend. Dependencies, private files, credentials and generated caches are excluded. Regenerate it with `npm run package:deployment` after a successful build.
 
@@ -131,6 +133,6 @@ npm run check:email
 
 Browser tests use Chromium. On a fresh workstation without its browser binary, install it with `node node_modules/@playwright/test/cli.js install chromium`. The test runner starts the local production preview if one is not running. The report is in `test-results/results.json`. In Windows OneDrive workspaces, temporary traces are stored under the system temp directory to avoid sync locks.
 
-`check:email` verifies SMTP authentication without sending mail. Backend and browser tests stub delivery; they do not send real email. After deployment and credential setup, submit one real resume request and confirm it reaches the inbox.
+`check:email` verifies SMTP authentication without sending mail. Automated tests use local delivery stubs. After deployment and credential setup, submit one real contact enquiry and confirm it reaches the inbox.
 
 See `docs/VALIDATION.md` for observed results and limits, `docs/CONTENT-REVIEW.md` for evidence and information requiring confirmation, and `docs/ASSETS.md` for the portrait prompts and asset paths.

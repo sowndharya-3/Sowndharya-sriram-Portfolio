@@ -1,66 +1,41 @@
-# Resume notifications: Gmail and Vercel setup
+# Gmail notifications on the existing Vercel portfolio
 
-The frontend and backend are implemented. Configure the two Gmail variables below to send résumé requests and contact messages to **sowndharyasriram3@gmail.com**. No credentials are stored in this repository. Both routes passed a local mail server test. Gmail inbox delivery still needs to be confirmed.
+The contact and résumé forms use Nodemailer in Next.js Node.js routes. Both wait for SMTP to accept the configured recipient before returning HTTP 202. No additional mail service, custom sending domain or database is required.
 
-## 1. Prepare your existing Gmail account
+## Production settings
 
-1. Sign in to the Google account for `sowndharyasriram3@gmail.com`.
-2. Turn on **2-Step Verification** in Google Account > Security.
-3. Open [Google App Passwords](https://myaccount.google.com/apppasswords), create an app password named **Sowndharya Portfolio**, and copy it privately.
-4. Use that app password in Vercel below. Do not use your normal Google password or paste either password in chat or GitHub.
+1. Open the [Vercel dashboard](https://vercel.com/dashboard) and select the existing portfolio. Check that the linked repository is [sowndharya-3/Sowndharya-sriram-Portfolio](https://github.com/sowndharya-3/Sowndharya-sriram-Portfolio) and the production branch is `main`. Keep the current domain.
+2. In **Settings → Environment Variables**, select **Production**. Add or edit the following five keys. Set the password as **Sensitive** and enter it only in Vercel. Keep all SMTP variables server-side.
 
-Google requires 2-Step Verification for app passwords. Some managed accounts, security-key-only setups and Advanced Protection accounts may not offer them. [Google's official instructions](https://support.google.com/accounts/answer/185833) describe the supported account settings. If an app password is unavailable, another SMTP provider or Google OAuth setup is needed; no account protection should be disabled to bypass this.
-
-## 2. Connect the application to Vercel
-
-1. Open [New Project in Vercel](https://vercel.com/new) and sign in.
-2. Import [the portfolio repository](https://github.com/sowndharya-3/Sowndharya-sriram-Portfolio) from GitHub. If it is already connected, open its settings instead.
-3. Use **Next.js** with Node.js **22.x**, install command `npm ci`, and build command `npm run build`.
-4. Leave **Output Directory** at the framework default. Remove an old `out` override if one exists.
-5. In **Project Settings > Environment Variables**, set `SMTP_USER` and `SMTP_PASSWORD` for Production. Host, port and recipient use the defaults shown below. Once the site address is known, set `SITE_URL` to enable indexing and the sitemap.
-
-| Variable | Value |
+| Key | Production value |
 | --- | --- |
 | `SMTP_HOST` | `smtp.gmail.com` |
 | `SMTP_PORT` | `465` |
 | `SMTP_USER` | `sowndharyasriram3@gmail.com` |
-| `SMTP_PASSWORD` | Your dedicated Google app password; add privately |
+| `SMTP_PASSWORD` | The dedicated Google App Password |
 | `NOTIFICATION_EMAIL` | `sowndharyasriram3@gmail.com` |
-| `SITE_URL` | Your final HTTPS website origin, such as the actual Vercel address |
 
-Do not add `NEXT_PUBLIC_` to SMTP variables. Redeploy after changing settings. Gmail supplies the sending infrastructure; a custom sending domain is not required for this SMTP setup. The transport uses encrypted SMTP and validates the server certificate. [Nodemailer SMTP documentation](https://nodemailer.com/smtp)
+3. Save the values. Keep the existing Next.js preset and automatic output directory. Both endpoints use Node.js and require a server runtime. Keep any existing approved `SITE_URL` unchanged.
+4. In **Deployments**, find the latest production build of the intended commit. Select **… → Redeploy**, target **Production**, and wait for **Ready**. If the commit has not yet deployed, deploy that revision of `main` in this same project. Check the commit and domain on the deployment details page.
 
-Configure [Vercel Firewall rate limits](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) for POST requests to `/api/resume-request/` and `/api/contact/`. The application has a honeypot and process-local limits, but those counters are not shared between Vercel instances. Choose limits appropriate to the expected traffic and inspect rejected traffic in Vercel before adjusting them.
+Gmail sends from the authenticated account and the server strips grouping spaces from the app password. No `SMTP_FROM`, `SMTP_PASS` or `CONTACT_EMAIL` setting is needed. Do not use the ordinary Google password, browser-exposed variables, GitHub files or chat. Port 465 uses implicit TLS with certificate verification. See [Vercel environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables), [redeploying](https://vercel.com/docs/deployments/managing-deployments) and [Vercel SMTP support](https://vercel.com/kb/guide/serverless-functions-and-smtp).
 
-## 3. Confirm a real notification
+## Production rate limiting
 
-1. Open the deployed site and select the single **Resume** button in the header.
-2. Enter a test name, an email address you control, and a short message.
-3. Submit once. A success message means the SMTP server accepted the notification, not that inbox delivery was independently verified.
-4. Check the owner's Gmail inbox and Spam folder for **Resume request from [name]**.
-5. Verify that Reply addresses the visitor's email. The notification contains the name, email, optional company and message.
-6. Submit the contact form once to confirm **Portfolio enquiry: [subject]** notifications too.
+The API checks the origin, body size, fields, honeypot, email address and message length. Each warm instance limits submissions per endpoint to five per IP, three per email and 50 total over 15 minutes. Repeated requests with the same ID and payload share one delivery attempt on that instance. Successful IDs are cached for up to 24 hours. Cold starts and separate instances have independent counters. Every retry of an ID uses the same email Message-ID, but an interrupted SMTP connection can leave the outcome uncertain.
 
-The site has no public email-test endpoint, no arbitrary recipient field, no uploaded attachments and no contact database. The server does not log form contents or credentials. Email is retained according to the sending/receiving mailbox provider's settings.
+For a shared limit across functions, open **Firewall → Configure → Add New Rule** on the existing project. Match POST requests whose path is either `/api/contact/` or `/api/resume-request/`. Choose **Rate Limit**, group by IP, set a fixed window of five requests per ten minutes and return HTTP 429 when exceeded. Review and publish only if the rule is included at no extra cost. Keep existing rules intact. See [Vercel Firewall rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) for plan limits.
 
-## Local checks
+## Confirm delivery
 
-Copy `.env.example` to an ignored `.env.local` file and enter the app password privately. Then run:
+1. Open the existing production domain in a fresh session. Confirm the SS intro plays once and a refresh goes straight to the page.
+2. Submit the contact form once using the name **Portfolio Test**, a reply address you control, a subject and a message of at least 10 characters. Company is optional.
+3. Check for HTTP 202 on `POST /api/contact/` and the success message. A 503 means delivery could not be confirmed. The visitor's input remains available with a link to open a draft.
+4. Check the target Gmail inbox and Spam folder for **New Portfolio Enquiry — Portfolio Test**. Confirm the submitted details, timestamp in IST and message. Verify both Reply and **Reply to Enquiry** address the visitor without sending a reply. Record SMTP acceptance and inbox receipt separately.
+5. The single résumé control uses `/api/resume-request/` and sends **Resume request from [name]**. The review PDF stays private until the approved file is installed at `public/resume/sowndharya-resume.pdf` and the existing release flag is enabled in a new build.
 
-```powershell
-npm run check:email
-npm run build
-npm run preview
-```
+## Diagnostics
 
-The authentication check sends no email. When SMTP is unavailable, each form keeps the visitor's input and offers to open a prefilled message. The visitor must send that draft in their email app. The automated tests use delivery stubs and do not send external notifications.
+Only fixed status codes are logged. For `mail_not_configured`, check the key names, Production scope and deployment revision. For `mail_send_failed`, verify the sending account and its current app password in Vercel. A Google password change can revoke app passwords. See [Google's instructions](https://support.google.com/accounts/answer/185833).
 
-If authentication fails, check the dedicated app password and account access settings. Google revokes app passwords after a Google password change. If delivery is rejected or blocked from the deployment environment, inspect Gmail account security activity or switch to another supported SMTP provider. Never put raw credentials or submitted personal details in logs.
-
-## Resume file and deployment package
-
-The review PDF remains private. Once the final PDF is approved, place it at `public/resume/sowndharya-resume.pdf`, set `NEXT_PUBLIC_RESUME_APPROVED=true`, and rebuild. The form will reveal its download link after a successful request. A public PDF's direct URL is not access-controlled or independently tracked.
-
-The ZIP at `output/deployment/sowndharya-portfolio-deployment.zip` now contains the full Next.js application. It needs a build and server runtime. It replaces the earlier static-only ZIP; upload the source to Vercel through the connected repository, or extract it and deploy with the Vercel CLI.
-
-Public deployment and Gmail authentication require the owner's account setup above. After deployment, confirm receipt with the inbox check in step 3.
+`npm run check:email` checks authentication only when SMTP settings are already available in a private server environment. Local tests work without the production password. The deployment ZIP contains the application source and a placeholder environment example. Keep production secrets in Vercel.

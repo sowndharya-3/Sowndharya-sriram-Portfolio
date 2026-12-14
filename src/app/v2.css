@@ -417,7 +417,8 @@
   height: 45px;
   animation-delay: -3s;
 }
-.hero-art[data-ambient='false'] *,
+/* Pausing ambient effects must not freeze the one-time portrait entrance. */
+.hero-art[data-ambient='false'] :not(.hero-portrait),
 html[data-page-visible='false'] * {
   animation-play-state: paused !important;
 }

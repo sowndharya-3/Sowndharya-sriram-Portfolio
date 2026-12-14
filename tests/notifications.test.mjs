@@ -78,11 +78,49 @@ test('Resume notification goes only to the configured owner and replies to the v
   assert.equal(mails[0].mail.html, undefined);
   assert.equal(mails[0].mail.attachments, undefined);
 });
-test('Contact messages include the submitted subject and message', async () => {
-  const { handler, mails } = setup('contact');
+test('Contact email has the branded subject, visitor reply address and local time in both formats', async () => {
+  const { handler, mails } = setup('contact', { now: () => Date.UTC(2026, 11, 14, 9) });
   assert.equal((await handler(request(contact))).status, 202);
-  assert.match(mails[0].mail.subject, /A collaboration/);
-  assert.match(mails[0].mail.text, /NEW PORTFOLIO ENQUIRY/);
+  const { mail } = mails[0];
+  assert.equal(mail.subject, 'New Portfolio Enquiry — Test Visitor');
+  assert.equal(mail.from.address, config.user);
+  assert.equal(mail.to, config.to);
+  assert.equal(mail.replyTo, contact.email);
+  for (const body of [mail.text, mail.html]) {
+    assert.match(body, /new portfolio enquiry/i);
+    for (const item of [
+      contact.name,
+      contact.company,
+      contact.email,
+      contact.subject,
+      contact.message,
+    ])
+      assert.ok(body.includes(item));
+    assert.match(body, /14 Dec 2026.*2:30\s*pm IST/i);
+  }
+  assert.match(mail.html, /href="mailto:visitor@example.com\?subject=Re%3A%20A%20collaboration"/);
+  assert.match(mail.html, /Reply to Enquiry/);
+});
+test('Contact markup and reply parameters cannot be supplied by visitors', async () => {
+  const { handler, mails } = setup('contact');
+  const data = {
+    ...contact,
+    name: "A & B's <team>",
+    company: '',
+    email: 'team+v4@example.org',
+    subject: 'Hi &bcc=guest@example.org',
+    message: 'Hello 👋\r\n<img src="demo"> & welcome',
+  };
+  assert.equal((await handler(request(data))).status, 202);
+  const { mail } = mails[0];
+  assert.doesNotMatch(mail.html, /<img|<team>|Company|&bcc=/i);
+  assert.match(mail.html, /A &amp; B&#39;s &lt;team&gt;/);
+  assert.match(mail.html, /Hello 👋<br>&lt;img src=&quot;demo&quot;&gt; &amp; welcome/);
+  assert.match(
+    mail.html,
+    /team%2Bv4@example.org\?subject=Re%3A%20Hi%20%26bcc%3Dguest%40example.org/,
+  );
+  assert.ok(mail.text.includes(data.message));
 });
 test('Missing mail credentials fail clearly without claiming a notification was sent', async () => {
   const { handler, mails } = setup('resume', { config: () => null });
@@ -206,6 +244,11 @@ test('Recipient overrides, injection, invalid fields and honeypot submissions ar
     { ...resume, to: 'attacker@example.com' },
     { ...resume, name: '' },
     { ...resume, email: 'bad-address' },
+    { ...resume, email: 'em..ail@example.com' },
+    { ...resume, email: '.address@example.com' },
+    { ...resume, email: 'person@' + 'a'.repeat(64) + '.org' },
+    { ...resume, name: 'Visitor\u2028Bcc: another' },
+    { ...resume, name: 'Visitor\ud800' },
     { ...resume, name: 'Visitor\r\nBcc: attacker@example.com' },
     { ...resume, company: { nested: true } },
     { ...resume, message: 'a'.repeat(1801) },
@@ -227,9 +270,11 @@ test('SMTP configuration defaults to Gmail TLS and refuses missing or unsafe set
   assert.equal(mailConfiguration({}), null);
   const configured = mailConfiguration({
     SMTP_USER: 'owner@example.com',
+    SMTP_FROM: 'other@example.org',
     SMTP_PASSWORD: 'abcd efgh ijkl mnop',
   });
   assert.equal(configured.host, 'smtp.gmail.com');
+  assert.equal(configured.from, configured.user);
   assert.equal(configured.port, 465);
   assert.equal(configured.password, 'abcdefghijklmnop');
   assert.equal(configured.to, 'sowndharyasriram3@gmail.com');

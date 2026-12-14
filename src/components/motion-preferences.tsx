@@ -14,6 +14,7 @@ export const useMotionPreference = () => useContext(MotionContext);
 export function MotionPreferences({ children }: { children: ReactNode }) {
   const [preference, setPreference] = useState('full');
   const [systemReduced, setSystemReduced] = useState(true);
+  const [initialized, setInitialized] = useState(false);
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setSystemReduced(query.matches);
@@ -26,6 +27,7 @@ export function MotionPreferences({ children }: { children: ReactNode }) {
     try {
       setPreference(localStorage.getItem('portfolio-motion') || 'full');
     } catch {}
+    setInitialized(true);
     query.addEventListener('change', update);
     return () => {
       query.removeEventListener('change', update);
@@ -34,8 +36,9 @@ export function MotionPreferences({ children }: { children: ReactNode }) {
   }, []);
   const reduced = systemReduced || preference === 'reduced';
   useEffect(() => {
-    document.documentElement.dataset.motion = reduced ? 'reduced' : 'full';
-  }, [reduced]);
+    // Leave the pre-paint preference intact until the actual settings are available.
+    if (initialized) document.documentElement.dataset.motion = reduced ? 'reduced' : 'full';
+  }, [reduced, initialized]);
   function toggle() {
     const next = preference === 'full' ? 'reduced' : 'full';
     setPreference(next);
