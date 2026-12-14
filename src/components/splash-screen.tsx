@@ -4,12 +4,12 @@ import { BrandMark } from './brand-mark';
 // The default CSS hides the overlay, so a blocked script or storage still opens the site.
 export const introScript = `(() => {
   const root = document.documentElement;
-  if (root.dataset.motion !== 'full' || document.hidden) return;
+  if (document.hidden) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches) return;
+  const animated = root.dataset.motion === 'full' && !motion.matches;
   const controller = new AbortController();
   const opts = { signal: controller.signal };
-  const timeout = setTimeout(finish, 2300);
+  const timeout = setTimeout(finish, animated ? 2300 : 950);
   function finish() {
     clearTimeout(timeout);
     controller.abort();
@@ -26,26 +26,33 @@ export const introScript = `(() => {
     root.style.setProperty('--land-y', (dest.top + dest.height/2 - origin.top - origin.height/2) + 'px');
     root.style.setProperty('--land-scale', String(dest.height / flight.offsetHeight));
   }
-  document.addEventListener('animationstart', (event) => {
-    if (event.animationName === 'intro-sweep') aim();
-    if (event.animationName === 'intro-depart' && root.dataset.intro === 'play') {
-      aim();
-      root.dataset.intro = 'exit';
-    }
+  if (animated) {
+    document.addEventListener('animationstart', (event) => {
+      if (event.animationName === 'intro-sweep') aim();
+      if (event.animationName === 'intro-depart' && root.dataset.intro === 'play') {
+        aim();
+        root.dataset.intro = 'exit';
+      }
+    }, opts);
+    document.addEventListener('animationend', (event) => {
+      if (event.animationName === 'intro-lifetime') finish();
+    }, opts);
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') finish();
   }, opts);
-  document.addEventListener('animationend', (event) => {
-    if (event.animationName === 'intro-lifetime') finish();
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('.intro-skip')) finish();
   }, opts);
-  document.addEventListener('keydown', finish, opts);
-  document.addEventListener('click', finish, opts);
   document.addEventListener('visibilitychange', finish, opts);
   window.addEventListener('pagehide', finish, opts);
-  window.addEventListener('hashchange', finish, opts);
-  window.addEventListener('wheel', finish, { ...opts, passive: true });
-  window.addEventListener('touchmove', finish, { ...opts, passive: true });
-  window.addEventListener('resize', aim, opts);
-  motion.addEventListener('change', finish, opts);
-  root.dataset.intro = 'play';
+  if (animated) {
+    window.addEventListener('hashchange', finish, opts);
+    window.addEventListener('wheel', finish, { ...opts, passive: true });
+    window.addEventListener('resize', aim, opts);
+    motion.addEventListener('change', finish, opts);
+  }
+  root.dataset.intro = animated ? 'play' : 'static';
 })();`;
 
 export function SplashScreen() {

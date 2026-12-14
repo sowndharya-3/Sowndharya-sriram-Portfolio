@@ -2,23 +2,67 @@
   display: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html[data-intro][data-motion='full'] .portfolio-intro {
-    display: block;
-    position: fixed;
-    inset: 0;
-    height: 100dvh;
-    isolation: isolate;
-    overflow: hidden;
-    z-index: 2000;
-    animation: intro-lifetime 1800ms steps(1, end) both;
-  }
-  html[data-intro='play'][data-motion='full'] :is(.hero h1, .hero-portrait) {
-    animation-play-state: paused;
-  }
-  html[data-intro][data-motion='full'] .site-header .brand-mark {
-    animation: intro-arrival 90ms 1710ms both;
-  }
+html[data-intro][data-motion='full'] .portfolio-intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  isolation: isolate;
+  overflow: hidden;
+  z-index: 2000;
+  overscroll-behavior: contain;
+  touch-action: none;
+  animation: intro-lifetime 1800ms steps(1, end) both;
+}
+html[data-intro='play'][data-motion='full'] :is(.hero h1, .hero-portrait) {
+  animation-play-state: paused;
+}
+html[data-intro][data-motion='full'] .site-header .brand-mark {
+  animation: intro-arrival 90ms 1710ms both;
+}
+
+/* Keep a short, still brand introduction on phones and desktops that request reduced motion. */
+html[data-intro='static'] .portfolio-intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  isolation: isolate;
+  overflow: hidden;
+  z-index: 2000;
+  overscroll-behavior: contain;
+  touch-action: none;
+  background: #080e1e;
+}
+html[data-intro='static'] .portfolio-intro * {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-intro='static'] .intro-stage {
+  background:
+    radial-gradient(ellipse 22vmin 16vmin at 50% 52%, #347aff38, transparent),
+    radial-gradient(ellipse 50vmin 46vmin at 50% 50%, #1739759e, transparent),
+    #080e1e;
+}
+html[data-intro='static'] .intro-orbits {
+  width: min(77vmin, 620px);
+}
+html[data-intro='static'] .intro-flight {
+  animation: none;
+}
+html[data-intro='static'] .intro-emblem .brand-mark {
+  color: #f4f8ff;
+  --accent-soft: #8ebaff;
+  filter: drop-shadow(0 0 6px #428bff55);
+}
+html[data-intro='static'] .intro-emblem .brand-stroke {
+  stroke-dasharray: none;
+}
+html[data-intro='static'] .intro-skip {
+  display: block;
+  opacity: 1;
 }
 
 .intro-stage,
