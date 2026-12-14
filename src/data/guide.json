@@ -357,7 +357,7 @@
       "id": "projects-crm",
       "text": "Have you developed CRM applications?",
       "shortAnswer": "Yes. CRM Platform, DBS Agencies and Lead Management Platform are three separate CRM-related projects.",
-      "detailedAnswer": "CRM Platform belongs to my amasQIS.ai experience. DBS Agencies focuses on regular order tracking. I designed and developed the entire Lead Management Platform, including warehouse management. Employer and date details for the latter two projects have not been assigned without confirmation.",
+      "detailedAnswer": "CRM Platform and Lead Management Platform are part of my amasQIS.ai experience. I designed and developed the entire Lead Management Platform, including warehouse management. DBS Agencies is a separate project focused on regular order tracking.",
       "projectRefs": ["crm-platform", "dbs-agencies", "lead-management-platform"],
       "followups": ["project-crm", "project-dbs-agencies", "project-lead-management-platform"]
     },

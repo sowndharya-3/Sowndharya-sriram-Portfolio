@@ -136,7 +136,7 @@
       "fullTitle": "SOL.AI",
       "category": "Sustainable energy · web application",
       "classification": "Professional project",
-      "company": "MS Skills",
+      "company": "amasQIS.ai",
       "filters": ["Web Applications"],
       "accent": "#b8cba7",
       "headline": "Complex energy. Clear experiences.",
@@ -191,7 +191,7 @@
       "fullTitle": "CRM Platform",
       "category": "Enterprise software · full-stack development",
       "classification": "Professional project",
-      "company": "MS Skills",
+      "company": "amasQIS.ai",
       "filters": ["Enterprise", "CRM & Business Operations", "Web Applications"],
       "accent": "#c1d3e6",
       "headline": "Business complexity, thoughtfully organized.",
@@ -582,7 +582,7 @@
       "fullTitle": "Predictive Maintenance — CV Model UI & Annotation",
       "category": "Computer vision · interface design & annotation",
       "classification": "CV interface & annotation",
-      "company": "MS Skills",
+      "company": "amasQIS.ai",
       "filters": ["Artificial Intelligence"],
       "accent": "#b4c6ea",
       "headline": "Making visual intelligence easier to work with.",
@@ -638,7 +638,7 @@
       "fullTitle": "Lead Management Platform — CRM & Warehouse Management",
       "category": "CRM · lead & warehouse management",
       "classification": "CRM & warehouse platform",
-      "company": "MS Skills",
+      "company": "amasQIS.ai",
       "filters": ["Enterprise", "CRM & Business Operations", "Web Applications"],
       "accent": "#b6d6d1",
       "headline": "From lead management to warehouse operations.",
@@ -720,7 +720,12 @@
         "Handled responsive interfaces, integration, issue resolution and manual and functional testing.",
         "Created structured AI prompts for requirements, documentation and testing."
       ],
-      "projectSlugs": []
+      "projectSlugs": [
+        "sol-ai",
+        "crm-platform",
+        "predictive-maintenance",
+        "lead-management-platform"
+      ]
     }
   ],
   "skillGroups": [
@@ -886,7 +891,7 @@
       ]
     },
     {
-      "company": "MS Skills",
+      "company": "amasQIS.ai",
       "type": "Professional projects",
       "projectSlugs": [
         "sol-ai",

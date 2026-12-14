@@ -68,7 +68,7 @@ test('Every project has one requested professional or academic attribution', () 
     ]),
     [
       ['seo9ine', 6],
-      ['MS Skills', 4],
+      ['amasQIS.ai', 4],
       ['Personal & Academic', 2],
     ],
   );
@@ -173,9 +173,9 @@ test('Owner-confirmed contributions preserve the separate CRM and CV annotation 
     lead.description,
     /Designed and developed the complete CRM platform, including warehouse management/,
   );
-  assert.equal(lead.company, 'MS Skills');
-  assert.equal(data.projects.find((p) => p.slug === 'crm-platform').company, 'MS Skills');
-  assert.equal(predictive.company, 'MS Skills');
+  assert.equal(lead.company, 'amasQIS.ai');
+  assert.equal(data.projects.find((p) => p.slug === 'crm-platform').company, 'amasQIS.ai');
+  assert.equal(predictive.company, 'amasQIS.ai');
   assert.deepEqual(guide.questions.find((q) => q.id === 'projects-crm').projectRefs, [
     'crm-platform',
     'dbs-agencies',
