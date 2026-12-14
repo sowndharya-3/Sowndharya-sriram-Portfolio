@@ -1,120 +1,51 @@
 .about-sculpture {
   position: relative;
-  isolation: isolate;
   width: min(100%, 428px);
   aspect-ratio: 460 / 224;
   margin-top: 17px;
+  perspective: 720px;
   user-select: none;
 }
-.about-sculpture > *,
-.sculpture-float > * {
-  position: absolute;
-  pointer-events: none;
-}
-.sculpture-trails,
-.sculpture-float,
-.sculpture-float > * {
-  inset: 0;
+.about-sculpture > svg {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  transition: transform 480ms ease-out;
 }
-.sculpture-trails {
-  stroke: #436fa960;
-  stroke-width: 1;
+.about-sculpture[data-tilt='true'] > svg {
+  transform: rotateX(calc(var(--ss-y, 0) * -18deg)) rotateY(calc(var(--ss-x, 0) * 22deg));
 }
-.sculpture-trails path {
-  stroke: #38619c;
-  stroke-width: 1.4;
-}
-.sculpture-float canvas[data-painted] + .sculpture-fallback {
-  display: none;
-}
-.sculpture-shadow {
-  width: 63%;
-  left: 18%;
-  bottom: 0;
-  height: 13%;
-  background: radial-gradient(ellipse closest-side, #2341743b, #354e8717 53%, transparent);
-  filter: blur(3px);
-}
-.sculpture-pearl {
-  border-radius: 50%;
-  aspect-ratio: 1;
-  background: radial-gradient(
-    ellipse at 30% 21%,
-    white,
-    #ebf3ff 10%,
-    #9cb6dc 39%,
-    #2e487b 69%,
-    #87a3cd 87%,
-    #fff
-  );
-  box-shadow:
-    inset -1px -1px 2px #18428144,
-    0 5px 10px #173f850c;
-}
-.pearl-left {
-  left: 6.7%;
-  top: 44%;
-  width: 7.4%;
-}
-.pearl-right {
-  right: 7.8%;
-  top: 31%;
-  width: 5.8%;
-  background: radial-gradient(
-    ellipse at 30% 20%,
-    #e1f6ff,
-    #72aeff 13%,
-    #225eda 48%,
-    #09275a 75%,
-    #5b99ff
-  );
-}
-.pearl-top {
-  left: 36%;
-  top: 9%;
-  width: 3.1%;
-  background: radial-gradient(circle at 30% 24%, #bddfff, #4282e4 25%, #173776 75%, #86adf5);
-}
-@keyframes sculpture-lift {
+@keyframes ss-hover {
   from {
-    transform: translateY(4px);
+    transform: translateY(2px);
   }
   to {
-    transform: translateY(-6px);
+    transform: translateY(var(--rise));
   }
 }
-@keyframes sculpture-shade {
-  from {
-    opacity: 1;
-    transform: scaleX(0.92);
-  }
-  to {
-    opacity: 0.6;
-    transform: scaleX(1.08);
-  }
+.ss-foundation {
+  --rise: -3px;
 }
-html[data-motion='full'] .about-sculpture[data-visible='true'] {
-  .sculpture-float,
-  .sculpture-pearl {
-    animation: sculpture-lift 3.6s ease-in-out infinite alternate;
-  }
-  .sculpture-shadow {
-    animation: sculpture-shade 3.6s ease-in-out infinite alternate;
-  }
-  .pearl-left {
-    animation-duration: 2.8s;
-    animation-delay: -2.2s;
-  }
-  .pearl-right {
-    animation-duration: 3.2s;
-    animation-delay: -1s;
-  }
-  .pearl-top {
-    animation-duration: 2.6s;
-    animation-delay: -3s;
-  }
+.ss-middle {
+  --rise: -6px;
+}
+.ss-crown {
+  --rise: -10px;
+}
+.ss-design {
+  --rise: -16px;
+  --phase: -2.5s;
+}
+.ss-code {
+  --rise: -18px;
+  --phase: -4.5s;
+}
+html[data-motion='full']
+  .about-sculpture[data-visible='true']
+  :is(.ss-foundation, .ss-middle, .ss-crown, .ss-design, .ss-code) {
+  animation: ss-hover 3.6s ease-in-out var(--phase, 0s) infinite alternate;
 }
 @media (min-width: 901px) {
   .about-grid .about-intro {
@@ -124,7 +55,7 @@ html[data-motion='full'] .about-sculpture[data-visible='true'] {
   }
   .about-grid .about-intro .about-sculpture {
     margin-block: auto;
-    top: 8px;
+    top: 12px;
   }
 }
 @media (min-width: 740px) and (max-width: 900px) {
@@ -139,13 +70,13 @@ html[data-motion='full'] .about-sculpture[data-visible='true'] {
     margin: 0;
     width: 44%;
   }
-  .about-intro .about-lead {
+  .about-intro :is(.about-lead, h2) {
     width: 55%;
   }
 }
 @media (max-width: 739px) {
   .about-sculpture {
     width: min(100%, 332px);
-    margin: 16px auto 0;
+    margin: 20px auto 0;
   }
 }
