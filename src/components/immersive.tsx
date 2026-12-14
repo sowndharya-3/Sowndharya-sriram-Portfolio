@@ -27,7 +27,7 @@ export function useAmbient<T extends HTMLElement>(refresh?: unknown) {
       document.removeEventListener('visibilitychange', update);
     };
   }, [refresh]);
-  return { ref, active: visible && !reduced && fine, fine };
+  return { ref, visible, active: visible && !reduced && fine, fine };
 }
 
 export function ImmersivePointer() {

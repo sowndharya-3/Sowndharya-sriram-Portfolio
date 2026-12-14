@@ -18,6 +18,7 @@ import {
 } from '@/data';
 import { usePortfolioRequest } from './use-portfolio-request';
 import { SocialLinks } from './chrome';
+import { AboutSculpture } from './about-sculpture';
 import { Reveal, Count } from './motion';
 
 export function SectionHeading({
@@ -211,6 +212,7 @@ export function AboutSection() {
             <br />
             people, products and possibilities.
           </p>
+          <AboutSculpture />
         </Reveal>
         <Reveal className="about-copy about-details">
           <p>{person.introduction}</p>

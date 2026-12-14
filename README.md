@@ -27,7 +27,7 @@ Inside a Windows OneDrive folder, the build preserves Next's compiler cache and 
 ## What's included
 
 - Responsive home page, professional highlights, About, experience, education, certifications and contact.
-- One on-page portrait in the hero. About uses an editorial text layout with no repeated photograph.
+- One on-page portrait in the hero. The About introduction includes a floating sapphire infinity loop with three pearl-like dots. Its WebGL geometry tilts with the pointer on desktop. Touch devices use a gentle float, reduced motion keeps the scene still, and browsers without WebGL show an SVG fallback.
 - Twelve project records in the approved order, with nine filters, live category counts, search, a compact selector grid and twelve static case-study routes.
 - Original HTML/CSS project mockups, each explicitly labelled as conceptual.
 - Dark and light themes, saved full/reduced motion preferences, an animated active-section indicator.

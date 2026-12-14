@@ -1,0 +1,151 @@
+.about-sculpture {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 428px);
+  aspect-ratio: 460 / 224;
+  margin-top: 17px;
+  user-select: none;
+}
+.about-sculpture > *,
+.sculpture-float > * {
+  position: absolute;
+  pointer-events: none;
+}
+.sculpture-trails,
+.sculpture-float,
+.sculpture-float > * {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sculpture-trails {
+  stroke: #436fa960;
+  stroke-width: 1;
+}
+.sculpture-trails path {
+  stroke: #38619c;
+  stroke-width: 1.4;
+}
+.sculpture-float canvas[data-painted] + .sculpture-fallback {
+  display: none;
+}
+.sculpture-shadow {
+  width: 63%;
+  left: 18%;
+  bottom: 0;
+  height: 13%;
+  background: radial-gradient(ellipse closest-side, #2341743b, #354e8717 53%, transparent);
+  filter: blur(3px);
+}
+.sculpture-pearl {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    ellipse at 30% 21%,
+    white,
+    #ebf3ff 10%,
+    #9cb6dc 39%,
+    #2e487b 69%,
+    #87a3cd 87%,
+    #fff
+  );
+  box-shadow:
+    inset -1px -1px 2px #18428144,
+    0 5px 10px #173f850c;
+}
+.pearl-left {
+  left: 6.7%;
+  top: 44%;
+  width: 7.4%;
+}
+.pearl-right {
+  right: 7.8%;
+  top: 31%;
+  width: 5.8%;
+  background: radial-gradient(
+    ellipse at 30% 20%,
+    #e1f6ff,
+    #72aeff 13%,
+    #225eda 48%,
+    #09275a 75%,
+    #5b99ff
+  );
+}
+.pearl-top {
+  left: 36%;
+  top: 9%;
+  width: 3.1%;
+  background: radial-gradient(circle at 30% 24%, #bddfff, #4282e4 25%, #173776 75%, #86adf5);
+}
+@keyframes sculpture-lift {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+@keyframes sculpture-shade {
+  from {
+    opacity: 1;
+    transform: scaleX(0.92);
+  }
+  to {
+    opacity: 0.6;
+    transform: scaleX(1.08);
+  }
+}
+html[data-motion='full'] .about-sculpture[data-visible='true'] {
+  .sculpture-float,
+  .sculpture-pearl {
+    animation: sculpture-lift 3.6s ease-in-out infinite alternate;
+  }
+  .sculpture-shadow {
+    animation: sculpture-shade 3.6s ease-in-out infinite alternate;
+  }
+  .pearl-left {
+    animation-duration: 2.8s;
+    animation-delay: -2.2s;
+  }
+  .pearl-right {
+    animation-duration: 3.2s;
+    animation-delay: -1s;
+  }
+  .pearl-top {
+    animation-duration: 2.6s;
+    animation-delay: -3s;
+  }
+}
+@media (min-width: 901px) {
+  .about-grid .about-intro {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .about-grid .about-intro .about-sculpture {
+    margin-block: auto;
+    top: 8px;
+  }
+}
+@media (min-width: 740px) and (max-width: 900px) {
+  .about-intro {
+    position: relative;
+  }
+  .about-intro .about-sculpture {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    width: 44%;
+  }
+  .about-intro .about-lead {
+    width: 55%;
+  }
+}
+@media (max-width: 739px) {
+  .about-sculpture {
+    width: min(100%, 332px);
+    margin: 16px auto 0;
+  }
+}
