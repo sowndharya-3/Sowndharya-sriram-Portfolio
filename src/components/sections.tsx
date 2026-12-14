@@ -65,11 +65,6 @@ export function HeroSection() {
   const { ref: art, active } = useAmbient<HTMLDivElement>();
   return (
     <section id="home" className="hero wrap">
-      <div className="hero-topline">
-        <span className="hero-location">
-          <MapPin size={13} /> Erode, Tamil Nadu
-        </span>
-      </div>
       <div className="hero-grid">
         <div className="hero-copy">
           <span className="hello">Hello, I’m</span>

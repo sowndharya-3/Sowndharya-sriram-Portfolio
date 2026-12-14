@@ -64,9 +64,6 @@
     gap: 8px;
   }
 }
-.hero-topline {
-  justify-content: flex-end;
-}
 /* Keep the portrait on whole pixels to avoid softness during pointer movement. */
 .hero-art .hero-portrait {
   transform: none;

@@ -528,17 +528,6 @@ section[id] {
   border-color: #8aa9d418;
   transform: rotate(25deg) scaleY(0.83);
 }
-.orbit-outer:before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  position: absolute;
-  left: 14%;
-  top: 14%;
-  background: var(--accent);
-  border-radius: 50%;
-  box-shadow: 0 0 20px #397bfa80;
-}
 .portrait-grid {
   position: absolute;
   inset: 30% 5% 8%;
