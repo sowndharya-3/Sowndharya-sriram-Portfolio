@@ -1,43 +1,27 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  FlaskConical,
-  Heart,
-  Layers3,
-  ListChecks,
-  Search,
-  Shirt,
-  ShoppingBasket,
-  Sparkles,
-  Sun,
-  ScanLine,
-  Warehouse,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Search } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { projects, projectFilters } from '@/data';
 import { ProjectVisual } from './project-visual';
 import { SectionHeading } from './sections';
 import { useMotionPreference, motionSettings } from './motion-preferences';
 
-const icons: Record<string, typeof Heart> = {
-  matrimonial: Heart,
-  'genedit-ui': Sparkles,
-  'sol-ai': Sun,
-  'crm-platform': Layers3,
-  zingmart: ShoppingBasket,
-  'nexlaun-ai': Sparkles,
-  ghoster: Shirt,
-  'victory-educational': BookOpen,
-  'dbs-agencies': ListChecks,
-  'new-gen-bio-science': FlaskConical,
-  'predictive-maintenance': ScanLine,
-  'lead-management-platform': Warehouse,
+const shortNames: Record<string, string> = {
+  All: 'All work',
+  'Web Applications': 'Web',
+  'Mobile Applications': 'Mobile',
+  'CRM & Business Operations': 'CRM',
+  'Generative AI': 'Gen AI',
+  'Artificial Intelligence': 'AI',
 };
+
+const categories = projectFilters.map((name) => ({
+  name,
+  label: shortNames[name] ?? name,
+  count: projects.filter((p) => name === 'All' || p.filters.includes(name)).length,
+}));
 
 export function ProjectShowcase() {
   const [filter, setFilter] = useState('All');
@@ -59,53 +43,55 @@ export function ProjectShowcase() {
   return (
     <section id="projects" className="projects-section wrap section-space">
       <SectionHeading
-        label={`SELECTED WORK / 01—${String(projects.length).padStart(2, '0')}`}
+        label="Selected work"
         title="Built with purpose."
         emphasis="Made to matter."
-        description={`${projects.length} selected projects. Different industries, shared intention. Choose a project to step inside the work.`}
+        description="Choose a project to see the interface, my role and how it was built."
       />
-      <div className="project-filters" role="group" aria-label="Filter projects">
-        {projectFilters.map((f) => {
-          const count = projects.filter((p) => f === 'All' || p.filters.includes(f)).length;
-          return (
+      <div className="project-explorer-toolbar">
+        <div className="project-filters" role="group" aria-label="Filter projects">
+          {categories.map(({ name, label, count }) => (
             <motion.button
-              key={f}
-              aria-label={f}
-              aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
-              whileHover={reduced ? undefined : { y: -2 }}
+              key={name}
+              title={`${name} (${count})`}
+              aria-label={name}
+              aria-pressed={filter === name}
+              onClick={() => setFilter(name)}
               whileTap={reduced ? undefined : { scale: 0.98 }}
             >
-              {filter === f && (
+              {label}
+              {filter === name && (
                 <motion.span
                   className="project-filter-active"
                   layoutId="project-filter-active"
                   transition={reduced ? { duration: 0 } : motionSettings.spring}
                 />
               )}
-              <span>{f}</span>
-              <motion.small
-                aria-hidden="true"
-                key={count}
-                initial={false}
-                animate={{ opacity: 1, scale: !reduced && filter === f ? [1, 1.14, 1] : 1 }}
-                transition={{ duration: reduced ? 0 : 0.25 }}
-              >
-                {count}
-              </motion.small>
             </motion.button>
-          );
-        })}
-      </div>
-      <div className="project-explorer-toolbar">
-        <span className="eyebrow">A collection across industries</span>
+          ))}
+        </div>
+        <label className="project-picker category-picker">
+          <span>{shortNames[filter] ?? filter}</span>
+          <ChevronDown size={16} aria-hidden="true" />
+          <select
+            aria-label="Filter projects"
+            value={filter}
+            onChange={(event) => setFilter(event.target.value)}
+          >
+            {categories.map(({ name, count }) => (
+              <option key={name} value={name}>
+                {name} ({count})
+              </option>
+            ))}
+          </select>
+        </label>
         <label className="project-search">
-          <Search size={16} />
+          <Search size={16} aria-hidden="true" />
           <span className="sr-only">Search projects</span>
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Find a project or industry"
+            placeholder="Search projects"
             type="search"
           />
         </label>
@@ -116,38 +102,26 @@ export function ProjectShowcase() {
       </p>
       {selected ? (
         <div className="project-browser">
-          <div className="project-index" role="group" aria-label="Select a project preview">
-            {filtered.map((p) => {
-              const Icon = icons[p.slug] || Layers3;
-              return (
-                <motion.button
-                  layout={!reduced}
-                  transition={motionSettings.spring}
-                  key={p.slug}
-                  className="project-index-item depth-card"
-                  aria-pressed={selected.slug === p.slug}
-                  aria-controls="selected-project-preview"
-                  onClick={() => setSlug(p.slug)}
-                >
-                  <span className="project-index-number">
-                    {p.id}
-                    <Icon size={17} aria-hidden="true" />
-                  </span>
-                  <span>
-                    <strong>{p.title}</strong>
-                    <small>{p.classification}</small>
-                  </span>
-                  <ArrowUpRight className="project-index-arrow" size={17} aria-hidden="true" />
-                </motion.button>
-              );
-            })}
-          </div>
-          <div className="project-preview-column">
+          <div className="project-directory">
             <div className="project-paging" role="group" aria-label="Browse selected projects">
               <span>
-                <strong>{String(position + 1).padStart(2, '0')}</strong> /{' '}
-                {String(filtered.length).padStart(2, '0')}
+                {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
               </span>
+              <label className="project-picker">
+                <span>{selected.title}</span>
+                <ChevronDown size={16} aria-hidden="true" />
+                <select
+                  aria-label="Select project preview"
+                  value={selected.slug}
+                  onChange={(event) => setSlug(event.target.value)}
+                >
+                  {filtered.map((p) => (
+                    <option key={p.slug} value={p.slug}>
+                      {p.id} · {p.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <div>
                 <button
                   aria-label="Previous project preview"
@@ -165,6 +139,26 @@ export function ProjectShowcase() {
                 </button>
               </div>
             </div>
+            <div className="project-index" role="group" aria-label="Select a project preview">
+              {filtered.map((p) => (
+                <motion.button
+                  layout={!reduced}
+                  transition={motionSettings.spring}
+                  key={p.slug}
+                  className="project-index-item depth-card"
+                  aria-pressed={selected.slug === p.slug}
+                  aria-controls="selected-project-preview"
+                  onClick={() => setSlug(p.slug)}
+                  title={p.classification || p.category}
+                >
+                  <span className="project-index-number">{p.id}</span>
+                  <strong>{p.title}</strong>
+                  <ArrowRight className="project-index-arrow" size={17} aria-hidden="true" />
+                </motion.button>
+              ))}
+            </div>
+          </div>
+          <div className="project-preview-column">
             <AnimatePresence mode="wait" initial={false}>
               <motion.article
                 id="selected-project-preview"

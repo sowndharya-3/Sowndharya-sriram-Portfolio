@@ -806,13 +806,6 @@ section[id] {
 }
 
 /* Selected work */
-.project-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 42px;
-}
-.project-filters button,
 .skill-categories button {
   font-size: 12px;
   min-height: 40px;
@@ -825,13 +818,11 @@ section[id] {
     background 0.2s,
     color 0.2s;
 }
-.project-filters button[aria-pressed='true'],
 .skill-categories button[aria-pressed='true'] {
   background: var(--text);
   color: var(--bg);
   border-color: var(--text);
 }
-.project-filters button:hover,
 .skill-categories button:hover {
   border-color: var(--muted);
 }
@@ -3602,11 +3593,6 @@ dialog::backdrop {
     font-size: 13px;
     max-width: 250px;
   }
-  .project-filters button {
-    font-size: 10px;
-    padding: 8px 12px;
-    min-height: 36px;
-  }
   .project-description {
     grid-template-columns: 1fr 1fr;
     gap: 30px;
@@ -4339,15 +4325,6 @@ dialog::backdrop {
   }
   .section-heading h2 {
     font-size: clamp(48px, 10.8vw, 66px);
-  }
-  .project-filters {
-    gap: 7px;
-    margin-bottom: 28px;
-  }
-  .project-filters button {
-    font-size: 9px;
-    padding: 7px 10px;
-    min-height: 34px;
   }
   .project-entry {
     margin-bottom: 55px;
@@ -5738,7 +5715,6 @@ dialog::backdrop {
 .navigation > a,
 .button,
 .hero-actions .button,
-.project-filters button,
 .skill-categories button,
 .skills-toolbar > .text-link,
 .experience-detail summary,
@@ -5894,7 +5870,6 @@ dialog::backdrop {
   .project-heading .eyebrow {
     font-size: 10px;
   }
-  .project-filters button,
   .skill-categories button {
     font-size: 12px;
     min-height: 40px;
